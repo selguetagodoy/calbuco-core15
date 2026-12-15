@@ -1,14 +1,15 @@
 # Instalación y reproducción CORE 15.3
 
 ## Requisitos y alcance
-Docker Desktop (Linux containers), Compose, Node.js y n8n 2.44.6. El ERP y Gemini son simuladores de laboratorio; la imagen local calbuco-api-lab:1.0 es un prerrequisito externo al repositorio. No contiene datos productivos. Obtener la imagen y servidor adaptado del paquete de Avance 2 autorizado. No sustituir por servicios inventados.
+Docker Desktop (Linux containers), Compose, Node.js y n8n 2.44.6. El repositorio publico incluye el simulador minimo sintetico en lab/servidor.py y su Dockerfile. El simulador reproduce ERP, embeddings deterministicos y function calling de laboratorio; no es Gemini real.
 
 ## Configuración
-1. Clonar el repositorio privado con acceso concedido. Copiar .env.example a .env local. Generar valores distintos y no compartirlos.
-2. CALBUCO_SIMULATOR_FILE debe apuntar al servidor_adaptado.py del paquete R1. En el equipo de desarrollo se verificó su existencia. La API escucha internamente en 8080; DB y n8n no publican sus puertos.
+1. Clonar el repositorio publico. Copiar .env.example a .env local. Generar valores distintos y no compartirlos.
+2. No se requiere archivo externo ni imagen privada. Docker construye calbuco-core15-lab:1.0 a partir de lab/Dockerfile. La API escucha internamente en 8080; DB y n8n no publican sus puertos.
 3. En la raíz ejecutar:
 ```sh
 docker compose config --quiet
+docker compose build api
 docker compose up -d --wait
 docker compose ps
 ```
@@ -42,4 +43,7 @@ docker compose config --quiet: PASS. Nueva DB pgvector en proyecto calbuco-core1
 El 15/12/2026 se validó una instalación limpia de cuatro servicios desde Compose (calbuco-core15-fullqa-r2-1512): nueve credenciales, tres workflows importados, dos publicados, cuatro políticas de 3072 dimensiones y seis HTTP de humo aprobadas. Se corrigió el registro tardío de webhooks mediante espera de 403. Evidencia: tests/resultado_compose_integral_QA.json. Quick Tunnel temporal validado: 201 alta autenticada, 200 duplicado, 403 sin clave y 404 rutas restringidas. E02 ERP adicional sigue pendiente. Revalidar URL el día de defensa. No se declara despliegue productivo.
 
 ## Reproducción automatizada Windows
-Ejecutar tests/bootstrap_clean_qa.ps1 con parámetro -Simulator apuntando al simulador adaptado local y -Project único. Requiere imágenes locales y puerto de demo libre. Genera credenciales efímeras de QA; no modifica proyectos existentes. No es una instalación productiva.
+Ejecutar powershell -NoProfile -File tests/bootstrap_clean_qa.ps1 -Project calbuco-core15-fullqa-nuevo -Port 5698. El proyecto y puerto deben estar libres. Genera credenciales efimeras, construye el simulador incluido, importa tres workflows, publica dos, carga cuatro politicas y ejecuta seis pruebas HTTP. No modifica proyectos existentes.
+
+## Nueva prueba portable (15/12/2026)
+Proyecto independiente calbuco-core15-fullqa-portable-1512: cuatro servicios, imagen construida desde lab/, tres workflows, dos webhooks, cuatro vectores de 3072, 6/6 HTTP, dos documentos, cinco eventos y fecha de aviso preservada. RAG CLI: consulta controlada correcta y dos derivaciones seguras; una consulta valida libre sigue sin resolverse semanticamente en modo simulado. Evidencias: tests/resultado_portable_QA.json y tests/resultado_rag_portable_QA.json. Para revisar todos los registros y las huellas SHA-256, consultar tests/indice_evidencias.json y tests/indice_evidencias.csv. No implica validacion en un segundo computador fisico ni integracion completa de Gemini real.

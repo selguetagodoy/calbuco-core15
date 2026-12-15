@@ -22,7 +22,7 @@ El agente histÃ³rico es de lectura: no aprueba ni paga. El alta registra la so
 - tests/qa_sql.sql: pruebas SQL con rollback.
 - knowledge/: cuatro polÃ­ticas sintÃ©ticas y generador de embeddings.
 ## InstalaciÃ³n
-Requiere Docker, n8n 2.44.6, PostgreSQL 17 y un servicio ERP de laboratorio compatible. Para R1 se requiere pgvector y el simulador Gemini adaptado o una integraciÃ³n de IA configurada. No se incluyen imÃ¡genes privadas ni claves. Copiar .env.example a .env y generar secretos propios; configurar las credenciales n8n segÃºn los nombres de los workflows. Aplicar sql/schema.sql en una base vacÃ­a de QA. Importar los workflows transaccionales, asignar credenciales de ERP/Postgres y claves Header Auth independientes, y activar. No ejecutar sobre una base real.
+Requiere Docker Compose, n8n 2.44.6 y PostgreSQL/pgvector. El simulador sintetico ERP/Gemini se construye desde lab/Dockerfile; no requiere imagen privada ni archivo externo. Copiar .env.example a .env y generar secretos propios. Para una instalacion de QA reproducible en Windows, ejecutar tests/bootstrap_clean_qa.ps1 con nombre de proyecto y puerto libres. No ejecutar sobre una base real.
 Prueba SQL, desde el directorio raÃ­z, contra base desechable:
 ```sh
 psql -v ON_ERROR_STOP=1 -f sql/schema.sql
@@ -48,3 +48,5 @@ Consultar [modelos AS-IS, TO-BE, arquitectura y modelo relacional](docs/diagrama
 ### Validacion independiente de Gemini real (15/12/2026)
 
 La API autorizada devolvio HTTP 200 para el catalogo. Se evaluaron las cuatro politicas sinteticas con gemini-embedding-001 (3072 dimensiones), obteniendo top-1 correcto 4/4. La primera generacion con gemini-2.5-flash devolvio 404; gemini-3.1-flash-lite respondio correctamente Pendiente, Finanzas, pago no autorizado para $500.001. Evidencia: [tests/resultado_gemini_real_QA.json](tests/resultado_gemini_real_QA.json). No equivale a una prueba integral de n8n con Gemini real: el flujo RAG integrado de Compose se verifico con simulacion. No se incluye ninguna credencial.
+### Reproduccion portable comprobada (15/12/2026)
+El proyecto nuevo calbuco-core15-fullqa-portable-1512 se construyo exclusivamente con archivos versionables del repositorio y las imagenes base declaradas: 4/4 servicios, 6/6 pruebas HTTP, 4 politicas de 3072 dimensiones, 3 workflows, 2 documentos, 5 eventos y 3 ejecuciones RAG simuladas con integridad del registro. El indice consolidado [CSV](tests/indice_evidencias.csv) y [JSON](tests/indice_evidencias.json) distingue las pruebas reales, simuladas y los pendientes; incluye SHA-256 de cada archivo de evidencia. Las observaciones repetidas no son casos rubricados unicos.

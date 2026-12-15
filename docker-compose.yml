@@ -22,13 +22,12 @@ services:
       qa:
         aliases: [core15-db, core15-qa-db-http-1512]
   api:
-    image: calbuco-api-lab:1.0
+    image: calbuco-core15-lab:1.0
+    build: ./lab
     pull_policy: never
     environment:
       API_KEY: ${ERP_API_KEY:?set ERP_API_KEY in .env}
       GEMINI_SIM_CLAVE: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
-    volumes:
-      - ${CALBUCO_SIMULATOR_FILE:?set absolute path to adapted simulator}:/app/servidor.py:ro
     networks:
       qa:
         aliases: [calbuco-api-lab, calbuco-r1-api]

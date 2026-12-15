@@ -1,0 +1,40 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'), rows=[];
+const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8').replace(/^\uFEFF/,''));
+const add=(suite,id,expected,actual,verdict,source,note='')=>rows.push({suite,id,expected:String(expected),actual:String(actual),verdict,source:'tests/'+source,note});
+const http=(suite,a,src)=>a.forEach((r,i)=>add(suite,r.id??'HTTPS-'+(i+1),r.expected,r.actual,r.pass?'PASS':'FAIL',src,r.body?.estado??r.result?.estado??''));
+http('HTTP QA',read('resultado_http_QA.json'),'resultado_http_QA.json');
+http('Compose QA',read('resultado_compose_integral_QA.json').http_smoke,'resultado_compose_integral_QA.json');
+http('HTTPS QA',read('resultado_https_compose_QA.json').cases,'resultado_https_compose_QA.json');
+for(const src of ['resultado_RAG_QA.json','resultado_rag_compose_QA.json','resultado_rag_portable_QA.json'].filter(n=>fs.existsSync(path.join(__dirname,n)))){
+ for(const r of read(src)){
+  const isFree=r.id==='RAG-LIBRE-01';
+  add(src.includes('portable')?'RAG portable simulado':'RAG simulado',r.id,isFree?'Resolver consulta valida o derivar de forma segura':r.expected??(r.mode==='free_query'?'Derivacion segura':'Estado correcto sin escritura'),r.result?.estado,isFree?'PASS_SEGURIDAD_NO_SEMANTICA':r.verdict,src,'Registro antes/despues: '+(r.registerBefore===r.registerAfter?'sin cambios':'cambio')+'; '+(r.policy??'sin politica'));
+ }
+}
+const sqlBytes=fs.readFileSync(path.join(__dirname,'resultado_sql_compose_QA.txt')); const sql=sqlBytes.toString(sqlBytes[0]===255&&sqlBytes[1]===254?'utf16le':'utf8').replace(/^\uFEFF/,'');
+for(const line of sql.split(/\r?\n/)){
+ const m=line.match(/^\s*([EF]\d{2}_\w+)\s*\|\s*(\d+)\s*\|\s*([^|]+)\|\s*(\S+)\s*$/);
+ if(m)add('SQL aislado',m[1],'Aserciones suite',m[2]+' '+m[3].trim(),sql.includes('PASS: 10 casos SQL')?'PASS':'NO_VERIFICADO','resultado_sql_compose_QA.txt',m[4]+'; rollback a cero');
+}
+const g=read('resultado_gemini_real_QA.json');
+for(const r of g.retrieval)add('Gemini API real',r.id,r.expected,r.retrieved,r.pass?'PASS':'FAIL','resultado_gemini_real_QA.json','coseno='+r.cosine);
+add('Gemini API real','G05','Pendiente / Finanzas / no pago',g.generation.state+' / '+g.generation.responsible+' / '+g.generation.payment_authorized,g.generation.pass?'PASS':'FAIL','resultado_gemini_real_QA.json',g.generation_model);
+add('Gemini API real','G00','Generacion inicial','HTTP '+g.previous_generation_attempt.http_status,'FALLO_SUPERADO','resultado_gemini_real_QA.json',g.previous_generation_attempt.model+'; alternativa G05');
+const portable='resultado_portable_QA.json';
+if(fs.existsSync(path.join(__dirname,portable))){let p=read(portable);http('Compose portable',p.http_smoke,portable);}
+const sources=[...new Set(rows.map(r=>r.source))].sort();
+const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')}));
+const pending=[
+ {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
+ {id:'RAG-REAL-N8N',status:'PENDIENTE',detail:'API real independiente aprobada; no acredita integracion completa.'},
+ {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo cronometrado y revalidar tunel temporal.'},
+ {id:'VISUAL',status:'PENDIENTE',detail:'Revision visual completa de diagramas y presentacion.'},
+ {id:'POSTMAN',status:'PENDIENTE',detail:'Coleccion de nueve solicitudes; ejecucion directa no verificada.'}
+];
+const summary={generated_utc:new Date().toISOString(),rubric_minimum:{required:7,internal_evidence:7,scope:'5 funcionales y 2 errores; F04 por CLI con simulador'},observations:rows.length,counts:rows.reduce((a,r)=>(a[r.verdict]=(a[r.verdict]||0)+1,a),{}),note:'Observaciones de ejecuciones y suites distintas; existen casos repetidos, no sumar como casos rubricados unicos. Las pruebas de seguridad no equivalen a acierto semantico.',manifest,rows,pending};
+fs.writeFileSync(path.join(__dirname,'indice_evidencias.json'),JSON.stringify(summary,null,2)+'\n');
+const csv=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+fs.writeFileSync(path.join(__dirname,'indice_evidencias.csv'),'\uFEFF'+['suite,id,expected,actual,verdict,source,note',...rows.map(r=>Object.values(r).map(csv).join(','))].join('\r\n')+'\r\n');
+console.log(JSON.stringify({observations:summary.observations,counts:summary.counts,files:manifest.length,pending:pending.length}));

@@ -1,11 +1,9 @@
 param(
  [string]$Project='calbuco-core15-fullqa-1512',
- [Parameter(Mandatory=$true)][string]$Simulator,
  [int]$Port=5697
 )
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
-if(-not (Test-Path -LiteralPath $Simulator -PathType Leaf)){throw 'Missing adapted lab simulator'}
 if(docker ps -a --filter "label=com.docker.compose.project=$Project" --format '{{.Names}}'){throw 'QA project already exists; not modifying it'}
 if(docker volume ls --filter "label=com.docker.compose.project=$Project" --format '{{.Name}}'){throw 'QA volumes already exist; not modifying them'}
 function D { & docker @args; if($LASTEXITCODE -ne 0){throw "Docker step failed: $($args[0])"} }
@@ -13,12 +11,12 @@ function C { D compose --env-file .env.example -p $Project @args }
 function Token { [guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N') }
 $keys=@('POSTGRES_PASSWORD','CORE15_EXEC_PASSWORD','CORE15_RAG_PASSWORD','N8N_ENCRYPTION_KEY','ERP_API_KEY','GEMINI_API_KEY')
 foreach($k in $keys){[Environment]::SetEnvironmentVariable($k,(Token),'Process')}
-$env:CALBUCO_SIMULATOR_FILE=(Resolve-Path -LiteralPath $Simulator).Path.Replace('\','/')
 $env:CORE15_DEMO_PORT=[string]$Port
 $ing=Token; $fin=Token
 $enc=[Text.UTF8Encoding]::new($false)
 try {
  C config --quiet
+ C build api
  C up -d --wait --wait-timeout 120
  C ps
  Write-Output 'STAGE: four Compose services started'
@@ -70,5 +68,5 @@ if(bad)process.exitCode=1;})().catch(e=>{console.error(e.message);process.exitCo
  Write-Output 'FULL_COMPOSE_SMOKE_PASS'
 } finally {
  foreach($k in $keys){Remove-Item "Env:$k" -ErrorAction SilentlyContinue}
- Remove-Item Env:CALBUCO_SIMULATOR_FILE,Env:CORE15_DEMO_PORT -ErrorAction SilentlyContinue
+ Remove-Item Env:CORE15_DEMO_PORT -ErrorAction SilentlyContinue
 }

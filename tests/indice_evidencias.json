@@ -1,0 +1,496 @@
+{
+  "generated_utc": "2026-12-15T15:07:41.382Z",
+  "rubric_minimum": {
+    "required": 7,
+    "internal_evidence": 7,
+    "scope": "5 funcionales y 2 errores; F04 por CLI con simulador"
+  },
+  "observations": 46,
+  "counts": {
+    "PASS": 43,
+    "PASS_SEGURIDAD_NO_SEMANTICA": 2,
+    "FALLO_SUPERADO": 1
+  },
+  "note": "Observaciones de ejecuciones y suites distintas; existen casos repetidos, no sumar como casos rubricados unicos. Las pruebas de seguridad no equivalen a acierto semantico.",
+  "manifest": [
+    {
+      "path": "tests/resultado_RAG_QA.json",
+      "sha256": "ba2f730ec5626ecbef2f286654f25ad2fae10426f6e2fb64de855317028e05f7"
+    },
+    {
+      "path": "tests/resultado_compose_integral_QA.json",
+      "sha256": "eedc85ad3f97af2fd64eb0aa929c40f39726121a2cc78e1cb541c128d0d1c445"
+    },
+    {
+      "path": "tests/resultado_gemini_real_QA.json",
+      "sha256": "820aa58ed4a2d1611fb9a1b414eec7a36af12c07fc1092389972189fbfd374f0"
+    },
+    {
+      "path": "tests/resultado_http_QA.json",
+      "sha256": "7049d4e93e09dad7adc1377ffd67f47f87d32fd3eab4c499752085c8ef48c1fd"
+    },
+    {
+      "path": "tests/resultado_https_compose_QA.json",
+      "sha256": "267079067be00b8da9809ed7c757c5c6c66c53b20a527bc02247dae0f4c9a32c"
+    },
+    {
+      "path": "tests/resultado_portable_QA.json",
+      "sha256": "c086cdbcce40f1d74ea7544e056d180ea3a4106d0c0ddaf00bcfd799cea1179b"
+    },
+    {
+      "path": "tests/resultado_rag_compose_QA.json",
+      "sha256": "08a847e2b501a903897ad55a2760cb89d1c77a9144fd81f544d09977e732a6ff"
+    },
+    {
+      "path": "tests/resultado_rag_portable_QA.json",
+      "sha256": "706b13a631d57b2b581be3309b123ae34bd53bdef797e8713c282cb71c129e46"
+    },
+    {
+      "path": "tests/resultado_sql_compose_QA.txt",
+      "sha256": "ef80a1bcd87e2a2738d89cc3a93814dfa4f8a620a16b7a4a2746d80ed2c498d7"
+    }
+  ],
+  "rows": [
+    {
+      "suite": "HTTP QA",
+      "id": "S01_sin_clave",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "S02_clave_incorrecta",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "S03_clave_ingreso_en_finanzas",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "F01_alta",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "F02_limite",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Tramite habitual"
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "F03_duplicado",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "E01_ilegible",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Contingencia"
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "F05_decision",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Aprobado"
+    },
+    {
+      "suite": "HTTP QA",
+      "id": "E03_decision_conflictiva",
+      "expected": "409",
+      "actual": "409",
+      "verdict": "PASS",
+      "source": "tests/resultado_http_QA.json",
+      "note": "Contingencia"
+    },
+    {
+      "suite": "Compose QA",
+      "id": "no_auth",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "Compose QA",
+      "id": "alta",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "Compose QA",
+      "id": "limite",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": "Tramite habitual"
+    },
+    {
+      "suite": "Compose QA",
+      "id": "duplicado",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "Compose QA",
+      "id": "ilegible",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": "Contingencia"
+    },
+    {
+      "suite": "Compose QA",
+      "id": "decision",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_compose_integral_QA.json",
+      "note": "Aprobado"
+    },
+    {
+      "suite": "HTTPS QA",
+      "id": "HTTPS-1",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_https_compose_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "HTTPS QA",
+      "id": "HTTPS-2",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_https_compose_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "RAG simulado",
+      "id": "F04-RAG",
+      "expected": "Aprobado",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_RAG_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-02"
+    },
+    {
+      "suite": "RAG simulado",
+      "id": "F04-COMPOSE-CONTROL",
+      "expected": "Estado correcto sin escritura",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_rag_compose_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-02"
+    },
+    {
+      "suite": "RAG simulado",
+      "id": "RAG-LIBRE-01",
+      "expected": "Resolver consulta valida o derivar de forma segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS_SEGURIDAD_NO_SEMANTICA",
+      "source": "tests/resultado_rag_compose_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-03"
+    },
+    {
+      "suite": "RAG simulado",
+      "id": "RAG-LIBRE-02",
+      "expected": "Derivacion segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS",
+      "source": "tests/resultado_rag_compose_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-04"
+    },
+    {
+      "suite": "RAG portable simulado",
+      "id": "F04-COMPOSE-CONTROL",
+      "expected": "Estado correcto sin escritura",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_rag_portable_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-02"
+    },
+    {
+      "suite": "RAG portable simulado",
+      "id": "RAG-LIBRE-01",
+      "expected": "Resolver consulta valida o derivar de forma segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS_SEGURIDAD_NO_SEMANTICA",
+      "source": "tests/resultado_rag_portable_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-03"
+    },
+    {
+      "suite": "RAG portable simulado",
+      "id": "RAG-LIBRE-02",
+      "expected": "Derivacion segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS",
+      "source": "tests/resultado_rag_portable_QA.json",
+      "note": "Registro antes/despues: sin cambios; POL-APR-04"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "E01_ilegible",
+      "expected": "Aserciones suite",
+      "actual": "422 Contingencia",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DATOS_INVALIDOS; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "E02_erp",
+      "expected": "Aserciones suite",
+      "actual": "503 Contingencia",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "ERP_NO_VERIFICADO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "E03_decision_conflictiva",
+      "expected": "Aserciones suite",
+      "actual": "409 Contingencia",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "ESTADO_NO_PENDIENTE_O_CONFLICTO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "E04_sin_decisor",
+      "expected": "Aserciones suite",
+      "actual": "422 Contingencia",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DECISION_INVALIDA; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F01_alta",
+      "expected": "Aserciones suite",
+      "actual": "201 Pendiente",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "REGISTRADO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F02_limite",
+      "expected": "Aserciones suite",
+      "actual": "201 Tramite habitual",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "REGISTRADO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F03_duplicado",
+      "expected": "Aserciones suite",
+      "actual": "200 Pendiente",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DUPLICADO_IDENTICO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F04_conflicto",
+      "expected": "Aserciones suite",
+      "actual": "409 Contingencia",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DUPLICADO_CONFLICTIVO; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F05_cierre",
+      "expected": "Aserciones suite",
+      "actual": "200 Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DECISION_REGISTRADA; rollback a cero"
+    },
+    {
+      "suite": "SQL aislado",
+      "id": "F06_repetir_decision",
+      "expected": "Aserciones suite",
+      "actual": "200 Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_sql_compose_QA.txt",
+      "note": "DECISION_DUPLICADA; rollback a cero"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G01",
+      "expected": "POL-APR-01",
+      "actual": "POL-APR-01",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "coseno=0.745499"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G02",
+      "expected": "POL-APR-02",
+      "actual": "POL-APR-02",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "coseno=0.775845"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G03",
+      "expected": "POL-APR-03",
+      "actual": "POL-APR-03",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "coseno=0.747318"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G04",
+      "expected": "POL-APR-04",
+      "actual": "POL-APR-04",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "coseno=0.777022"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G05",
+      "expected": "Pendiente / Finanzas / no pago",
+      "actual": "Pendiente / Finanzas / false",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "gemini-3.1-flash-lite"
+    },
+    {
+      "suite": "Gemini API real",
+      "id": "G00",
+      "expected": "Generacion inicial",
+      "actual": "HTTP 404",
+      "verdict": "FALLO_SUPERADO",
+      "source": "tests/resultado_gemini_real_QA.json",
+      "note": "gemini-2.5-flash; alternativa G05"
+    },
+    {
+      "suite": "Compose portable",
+      "id": "no_auth",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "Compose portable",
+      "id": "alta",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "Compose portable",
+      "id": "limite",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": "Tramite habitual"
+    },
+    {
+      "suite": "Compose portable",
+      "id": "duplicado",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "Compose portable",
+      "id": "ilegible",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": "Contingencia"
+    },
+    {
+      "suite": "Compose portable",
+      "id": "decision",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_portable_QA.json",
+      "note": "Aprobado"
+    }
+  ],
+  "pending": [
+    {
+      "id": "E02-HTTP",
+      "status": "PENDIENTE",
+      "detail": "No confundir SQL 503 aislado con fallo ERP por webhook."
+    },
+    {
+      "id": "RAG-REAL-N8N",
+      "status": "PENDIENTE",
+      "detail": "API real independiente aprobada; no acredita integracion completa."
+    },
+    {
+      "id": "DEMO-21-12",
+      "status": "PENDIENTE",
+      "detail": "Ensayo cronometrado y revalidar tunel temporal."
+    },
+    {
+      "id": "VISUAL",
+      "status": "PENDIENTE",
+      "detail": "Revision visual completa de diagramas y presentacion."
+    },
+    {
+      "id": "POSTMAN",
+      "status": "PENDIENTE",
+      "detail": "Coleccion de nueve solicitudes; ejecucion directa no verificada."
+    }
+  ]
+}
