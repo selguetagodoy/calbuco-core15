@@ -63,8 +63,9 @@ if(bad)process.exitCode=1;})().catch(e=>{console.error(e.message);process.exitCo
  $tmp=[IO.Path]::GetTempFileName()
  try {[IO.File]::WriteAllText($tmp,$js,$enc); Get-Content $tmp -Raw | docker compose --env-file .env.example -p $Project exec -T n8n sh -c 'umask 077; cat > /tmp/core15-smoke.cjs'; if($LASTEXITCODE -ne 0){throw 'Smoke script staging failed'}; @{ing=$ing;fin=$fin}|ConvertTo-Json -Compress|docker compose --env-file .env.example -p $Project exec -T n8n node /tmp/core15-smoke.cjs; if($LASTEXITCODE -ne 0){throw 'HTTP smoke test failed'}} finally {Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue;C exec -T n8n rm -f /tmp/core15-smoke.cjs}
  C exec -T db psql -U postgres -d core15 -Atc 'SELECT folio,proveedor,monto,estado FROM casob.documentos ORDER BY folio; SELECT count(*) FROM casob.eventos;'
- curl.exe --max-time 10 -sS "http://127.0.0.1:$Port/health"
- if($LASTEXITCODE -ne 0){throw 'Gateway unavailable'}
+ $health=Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 10
+ if([int]$health.StatusCode -ne 200){throw 'Gateway unavailable'}
+ Write-Output $health.Content
  Write-Output 'FULL_COMPOSE_SMOKE_PASS'
 } finally {
  foreach($k in $keys){Remove-Item "Env:$k" -ErrorAction SilentlyContinue}

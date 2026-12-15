@@ -43,13 +43,17 @@ const ragRehearsal='resultado_ensayo_rag_real_QA.json';
 if(fs.existsSync(path.join(__dirname,ragRehearsal))){
  const r=read(ragRehearsal);for(const x of r.results)add('Ensayo RAG real',x.id,x.result?.expected,x.result?.estado,x.verdict,ragRehearsal,'registro intacto='+String(x.register_before===x.register_after)+'; modelo real y pgvector');
 }
+const diagrams='resultado_diagramas_QA.json';
+if(fs.existsSync(path.join(__dirname,diagrams))){
+ const r=read(diagrams);for(const x of r.cases)add('Revision BPMN y SVG',x.id,x.expected,x.actual,x.pass?'PASS':'FAIL',diagrams,x.details.nodes+' nodos; '+x.details.flows+' flujos; '+x.details.explicit_label_bounds+' etiquetas DI; revision visual');
+}
 const sources=[...new Set(rows.map(r=>r.source))].sort();
 const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(canonical(p)).digest('hex')}));
 const pending=[
  {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
  {id:'RAG-COBERTURA',status:'PENDIENTE',detail:'Integracion real manual 3/3 QA verificada; ampliar corpus, consultas y operacionalizacion fuera de laboratorio.'},
  {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo tecnico HTTP, Newman y RAG real verificados; ensayo oral cronometrado y revalidar tunel temporal el dia de defensa.'},
- {id:'VISUAL',status:'PENDIENTE',detail:'Revision visual completa de diagramas y presentacion.'},
+ {id:'VISUAL',status:'CERRADO',detail:'Presentacion de 15 laminas y SVG AS-IS / TO-BE revisados y corregidos; referencias y etiquetas BPMN-DI verificadas.'},
  {id:'POSTMAN',status:'CERRADO',detail:'Newman 6.2.1: nueve solicitudes, 15 aserciones y lectura posterior de documentos/eventos PASS.'}
 ];
 const summary={generated_utc:new Date().toISOString(),rubric_minimum:{required:7,internal_evidence:7,scope:'5 funcionales y 2 errores; F04 por CLI con simulador'},observations:rows.length,counts:rows.reduce((a,r)=>(a[r.verdict]=(a[r.verdict]||0)+1,a),{}),note:'Observaciones de ejecuciones y suites distintas; existen casos repetidos, no sumar como casos rubricados unicos. Las pruebas de seguridad no equivalen a acierto semantico.',manifest,rows,pending};

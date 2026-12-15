@@ -1,0 +1,39 @@
+{
+    "checked_utc":  "2026-12-15T16:05:02.4790566Z",
+    "status":  "PASS",
+    "scope":  "BPMN XML structural and SVG visual review",
+    "cases":  [
+                  {
+                      "expected":  "Valid references, DI labels and legible SVG",
+                      "pass":  true,
+                      "actual":  "PASS",
+                      "id":  "asis",
+                      "details":  {
+                                      "references":  "PASS",
+                                      "nodes":  11,
+                                      "visual_review":  "PASS after label-position repairs in SVG; manually reviewed Chrome headless renders",
+                                      "diagram":  "asis",
+                                      "bpmn_scope":  "Non-executable business design; XML reference and DI structural validation, not modeler runtime certification",
+                                      "explicit_label_bounds":  6,
+                                      "lanes":  2,
+                                      "flows":  10
+                                  }
+                  },
+                  {
+                      "expected":  "Valid references, DI labels and legible SVG",
+                      "pass":  true,
+                      "actual":  "PASS",
+                      "id":  "tobe",
+                      "details":  {
+                                      "references":  "PASS",
+                                      "nodes":  16,
+                                      "visual_review":  "PASS after label-position repairs in SVG; manually reviewed Chrome headless renders",
+                                      "diagram":  "tobe",
+                                      "bpmn_scope":  "Non-executable business design; XML reference and DI structural validation, not modeler runtime certification",
+                                      "explicit_label_bounds":  16,
+                                      "lanes":  3,
+                                      "flows":  17
+                                  }
+                  }
+              ]
+}

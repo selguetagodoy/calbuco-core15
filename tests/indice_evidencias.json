@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-15T15:43:05.486Z",
+  "generated_utc": "2026-12-15T16:05:04.590Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
     "scope": "5 funcionales y 2 errores; F04 por CLI con simulador"
   },
-  "observations": 71,
+  "observations": 73,
   "counts": {
-    "PASS": 64,
+    "PASS": 66,
     "PASS_SEGURIDAD_NO_SEMANTICA": 2,
     "FALLO_SUPERADO": 3,
     "PASS_SEGURIDAD": 2
@@ -21,6 +21,10 @@
     {
       "path": "tests/resultado_compose_integral_QA.json",
       "sha256": "8382febbd56e790fca6ddac0d6127689e530358add00d6478bd78023e4afe740"
+    },
+    {
+      "path": "tests/resultado_diagramas_QA.json",
+      "sha256": "1873760d001accd55d2e80de9c2779c89685158584f91ffed179f97dfad9f5ec"
     },
     {
       "path": "tests/resultado_ensayo_http_QA.json",
@@ -706,6 +710,24 @@
       "verdict": "PASS",
       "source": "tests/resultado_ensayo_rag_real_QA.json",
       "note": "registro intacto=true; modelo real y pgvector"
+    },
+    {
+      "suite": "Revision BPMN y SVG",
+      "id": "asis",
+      "expected": "Valid references, DI labels and legible SVG",
+      "actual": "PASS",
+      "verdict": "PASS",
+      "source": "tests/resultado_diagramas_QA.json",
+      "note": "11 nodos; 10 flujos; 6 etiquetas DI; revision visual"
+    },
+    {
+      "suite": "Revision BPMN y SVG",
+      "id": "tobe",
+      "expected": "Valid references, DI labels and legible SVG",
+      "actual": "PASS",
+      "verdict": "PASS",
+      "source": "tests/resultado_diagramas_QA.json",
+      "note": "16 nodos; 17 flujos; 16 etiquetas DI; revision visual"
     }
   ],
   "pending": [
@@ -726,8 +748,8 @@
     },
     {
       "id": "VISUAL",
-      "status": "PENDIENTE",
-      "detail": "Revision visual completa de diagramas y presentacion."
+      "status": "CERRADO",
+      "detail": "Presentacion de 15 laminas y SVG AS-IS / TO-BE revisados y corregidos; referencias y etiquetas BPMN-DI verificadas."
     },
     {
       "id": "POSTMAN",

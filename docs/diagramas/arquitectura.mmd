@@ -21,3 +21,9 @@ flowchart LR
   R --> AI
   AI --> S["Estado observado / derivación"]
   X["HTTPS público: temporal validado"] -. túnel temporal .-> G
+
+  QR["Consulta real QA separada"] --> RR["n8n: ERP + registro SELECT"]
+  RR --> ER["Gemini embeddings reales 3072"]
+  ER --> CR["pgvector coseno SELECT"]
+  CR --> GR["Gemini 3.1 Flash Lite"]
+  GR --> CTR["Control determinista sin escritura"]

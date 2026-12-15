@@ -70,3 +70,5 @@
 "Postman Newman","PM08","200","200","PASS","tests/resultado_newman_QA.json","F05 - Decisión humana; 2/2 aserciones; 581 ms"
 "Postman Newman","PM09","409","409","PASS","tests/resultado_newman_QA.json","E03 - Decisión contradictoria; 2/2 aserciones; 518 ms"
 "Ensayo RAG real","R01","Aprobado","Aprobado","PASS","tests/resultado_ensayo_rag_real_QA.json","registro intacto=true; modelo real y pgvector"
+"Revision BPMN y SVG","asis","Valid references, DI labels and legible SVG","PASS","PASS","tests/resultado_diagramas_QA.json","11 nodos; 10 flujos; 6 etiquetas DI; revision visual"
+"Revision BPMN y SVG","tobe","Valid references, DI labels and legible SVG","PASS","PASS","tests/resultado_diagramas_QA.json","16 nodos; 17 flujos; 16 etiquetas DI; revision visual"
