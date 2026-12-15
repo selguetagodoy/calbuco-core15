@@ -1,0 +1,44 @@
+{
+    "project":  "calbuco-core15-fullqa-r2-1512",
+    "url":  "https://speaks-beyond-playback-peripheral.trycloudflare.com",
+    "checked_utc":  "2026-12-15T13:58:37.3009411Z",
+    "transport":  "HTTPS public Cloudflare Quick Tunnel",
+    "cases":  [
+                  {
+                      "expected":  201,
+                      "result":  {
+                                     "http":  201,
+                                     "nuevo":  true,
+                                     "estado":  "Pendiente",
+                                     "motivo":  "REGISTRADO",
+                                     "correlacion":  "9",
+                                     "fecha_aviso":  "2026-12-15T13:58:36.362199+00:00",
+                                     "requiere_finanzas":  true,
+                                     "decision_financiera_ejecutada":  false
+                                 },
+                      "actual":  201,
+                      "pass":  true
+                  },
+                  {
+                      "expected":  200,
+                      "result":  {
+                                     "http":  200,
+                                     "nuevo":  false,
+                                     "estado":  "Pendiente",
+                                     "motivo":  "DUPLICADO_IDENTICO",
+                                     "correlacion":  "10",
+                                     "fecha_aviso":  "2026-12-15T13:58:36.362199+00:00",
+                                     "requiere_finanzas":  true,
+                                     "decision_financiera_ejecutada":  false
+                                 },
+                      "actual":  200,
+                      "pass":  true
+                  }
+              ],
+    "database":  [
+                     "F-815|P-101|500001|Pendiente",
+                     "1"
+                 ],
+    "pass":  true,
+    "limitation":  "Temporary tunnel; only synthetic intake exposed; Finance and editor remain private"
+}

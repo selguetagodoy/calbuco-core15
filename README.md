@@ -42,3 +42,5 @@ Consultar [modelos AS-IS, TO-BE, arquitectura y modelo relacional](docs/diagrama
 
 ### Evaluación RAG en instalación Compose limpia
 15/12/2026: F04-COMPOSE-CONTROL recuperó F-812, Aprobado, POL-APR-02, distancia 0, ERP vigente, sin escritura. RAG-LIBRE-01 (consulta válida sin override) y RAG-LIBRE-02 (consulta ajena) superaron el control conservador de seguridad mediante derivación humana; la primera no resolvió semánticamente la consulta válida. La distancia fue 44,9801 y 45,3924 respectivamente, sobre el umbral 20. Las tres ejecuciones conservaron la misma huella del registro. No se acredita calidad semántica del modelo real: Gemini continúa simulado. Evidencia: tests/resultado_rag_compose_QA.json.
+## Validación pública HTTPS
+15/12/2026, 13:58 UTC: Quick Tunnel operativo sobre Compose R2. Salud 200, editor y Finanzas 404, ingreso sin credencial 403. Ingreso autenticado F-815 HTTP 201 y duplicado HTTP 200, única fila y fecha preservada. Evidencia en tests/resultado_https_compose_QA.json. URL temporal: verificar vigencia el día de la defensa. E02 ERP por webhook sigue pendiente.
