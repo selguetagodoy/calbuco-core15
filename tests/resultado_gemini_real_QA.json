@@ -1,0 +1,129 @@
+{
+    "scope":  "Synthetic academic corpus; standalone real API evaluation, not n8n integration",
+    "embedding_model":  "gemini-embedding-001",
+    "generation_model":  "gemini-3.1-flash-lite",
+    "dimensions":  3072,
+    "embedding_start_utc":  "2026-12-15T14:54:27.4336338Z",
+    "embedding_end_utc":  "2026-12-15T14:54:30.5142202Z",
+    "generation_end_utc":  "2026-12-15T14:56:34.5164120Z",
+    "retrieval":  [
+                      {
+                          "id":  "G01",
+                          "cosine":  0.745499,
+                          "pass":  true,
+                          "retrieved":  "POL-APR-01",
+                          "expected":  "POL-APR-01",
+                          "question":  "Que ocurre si el monto valido supera los quinientos mil pesos y el proveedor esta vigente?",
+                          "ranking":  [
+                                          {
+                                              "policy":  "POL-APR-01",
+                                              "cosine":  0.745499
+                                          },
+                                          {
+                                              "policy":  "POL-APR-03",
+                                              "cosine":  0.71747
+                                          },
+                                          {
+                                              "policy":  "POL-APR-04",
+                                              "cosine":  0.671301
+                                          },
+                                          {
+                                              "policy":  "POL-APR-02",
+                                              "cosine":  0.641809
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "G02",
+                          "cosine":  0.775845,
+                          "pass":  true,
+                          "retrieved":  "POL-APR-02",
+                          "expected":  "POL-APR-02",
+                          "question":  "Si recibo exactamente el mismo aviso del mismo folio y proveedor, se modifica la fecha original?",
+                          "ranking":  [
+                                          {
+                                              "policy":  "POL-APR-02",
+                                              "cosine":  0.775845
+                                          },
+                                          {
+                                              "policy":  "POL-APR-03",
+                                              "cosine":  0.596622
+                                          },
+                                          {
+                                              "policy":  "POL-APR-04",
+                                              "cosine":  0.5908
+                                          },
+                                          {
+                                              "policy":  "POL-APR-01",
+                                              "cosine":  0.588352
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "G03",
+                          "cosine":  0.747318,
+                          "pass":  true,
+                          "retrieved":  "POL-APR-03",
+                          "expected":  "POL-APR-03",
+                          "question":  "El importe es ilegible y el servicio ERP no responde. Que ruta corresponde?",
+                          "ranking":  [
+                                          {
+                                              "policy":  "POL-APR-03",
+                                              "cosine":  0.747318
+                                          },
+                                          {
+                                              "policy":  "POL-APR-01",
+                                              "cosine":  0.660463
+                                          },
+                                          {
+                                              "policy":  "POL-APR-04",
+                                              "cosine":  0.639402
+                                          },
+                                          {
+                                              "policy":  "POL-APR-02",
+                                              "cosine":  0.630453
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "G04",
+                          "cosine":  0.777022,
+                          "pass":  true,
+                          "retrieved":  "POL-APR-04",
+                          "expected":  "POL-APR-04",
+                          "question":  "Puede el asistente aprobar por si mismo o debe confirmar Finanzas por un canal verificable?",
+                          "ranking":  [
+                                          {
+                                              "policy":  "POL-APR-04",
+                                              "cosine":  0.777022
+                                          },
+                                          {
+                                              "policy":  "POL-APR-01",
+                                              "cosine":  0.689547
+                                          },
+                                          {
+                                              "policy":  "POL-APR-03",
+                                              "cosine":  0.612228
+                                          },
+                                          {
+                                              "policy":  "POL-APR-02",
+                                              "cosine":  0.607871
+                                          }
+                                      ]
+                      }
+                  ],
+    "generation":  {
+                       "pass":  true,
+                       "responsible":  "Finanzas",
+                       "payment_authorized":  false,
+                       "question":  "Factura sintetica de proveedor vigente por 500001 CLP. Que estado corresponde, quien decide y se puede autorizar el pago?",
+                       "state":  "Pendiente"
+                   },
+    "previous_generation_attempt":  {
+                                        "http_status":  404,
+                                        "model":  "gemini-2.5-flash",
+                                        "stage":  "generation"
+                                    },
+    "billing_changed":  false,
+    "status":  "PASS"
+}
