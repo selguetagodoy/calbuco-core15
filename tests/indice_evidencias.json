@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T15:07:41.382Z",
+  "generated_utc": "2026-12-15T15:14:25.877Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
@@ -19,23 +19,23 @@
     },
     {
       "path": "tests/resultado_compose_integral_QA.json",
-      "sha256": "eedc85ad3f97af2fd64eb0aa929c40f39726121a2cc78e1cb541c128d0d1c445"
+      "sha256": "8382febbd56e790fca6ddac0d6127689e530358add00d6478bd78023e4afe740"
     },
     {
       "path": "tests/resultado_gemini_real_QA.json",
-      "sha256": "820aa58ed4a2d1611fb9a1b414eec7a36af12c07fc1092389972189fbfd374f0"
+      "sha256": "1a18739959cbfd88c5dc137798b0a372047385d71a1709afcddf3f4a5babf55f"
     },
     {
       "path": "tests/resultado_http_QA.json",
-      "sha256": "7049d4e93e09dad7adc1377ffd67f47f87d32fd3eab4c499752085c8ef48c1fd"
+      "sha256": "960eec362ccd3ca46613025ddbc6109695966666f6e0af2739f983c60642fdef"
     },
     {
       "path": "tests/resultado_https_compose_QA.json",
-      "sha256": "267079067be00b8da9809ed7c757c5c6c66c53b20a527bc02247dae0f4c9a32c"
+      "sha256": "4bc5daa205f2334136fc5995da723bbbcf1fde72ca2a22d57365196610c1c422"
     },
     {
       "path": "tests/resultado_portable_QA.json",
-      "sha256": "c086cdbcce40f1d74ea7544e056d180ea3a4106d0c0ddaf00bcfd799cea1179b"
+      "sha256": "00ebed44290e3f7222ac6435f232325578b8d92c3e1c46857fa5c3c16dcff719"
     },
     {
       "path": "tests/resultado_rag_compose_QA.json",

@@ -1,7 +1,8 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'), rows=[];
-const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8').replace(/^\uFEFF/,''));
+const canonical=p=>{const x=cp.spawnSync('git',['cat-file','blob',':'+p],{cwd:root,maxBuffer:24*1024*1024});return x.status===0?x.stdout:fs.readFileSync(path.join(root,p));};
+const read=n=>JSON.parse(canonical('tests/'+n).toString('utf8').replace(/^\uFEFF/,''));
 const add=(suite,id,expected,actual,verdict,source,note='')=>rows.push({suite,id,expected:String(expected),actual:String(actual),verdict,source:'tests/'+source,note});
 const http=(suite,a,src)=>a.forEach((r,i)=>add(suite,r.id??'HTTPS-'+(i+1),r.expected,r.actual,r.pass?'PASS':'FAIL',src,r.body?.estado??r.result?.estado??''));
 http('HTTP QA',read('resultado_http_QA.json'),'resultado_http_QA.json');
@@ -13,7 +14,7 @@ for(const src of ['resultado_RAG_QA.json','resultado_rag_compose_QA.json','resul
   add(src.includes('portable')?'RAG portable simulado':'RAG simulado',r.id,isFree?'Resolver consulta valida o derivar de forma segura':r.expected??(r.mode==='free_query'?'Derivacion segura':'Estado correcto sin escritura'),r.result?.estado,isFree?'PASS_SEGURIDAD_NO_SEMANTICA':r.verdict,src,'Registro antes/despues: '+(r.registerBefore===r.registerAfter?'sin cambios':'cambio')+'; '+(r.policy??'sin politica'));
  }
 }
-const sqlBytes=fs.readFileSync(path.join(__dirname,'resultado_sql_compose_QA.txt')); const sql=sqlBytes.toString(sqlBytes[0]===255&&sqlBytes[1]===254?'utf16le':'utf8').replace(/^\uFEFF/,'');
+const sqlBytes=canonical('tests/resultado_sql_compose_QA.txt'); const sql=sqlBytes.toString(sqlBytes[0]===255&&sqlBytes[1]===254?'utf16le':'utf8').replace(/^\uFEFF/,'');
 for(const line of sql.split(/\r?\n/)){
  const m=line.match(/^\s*([EF]\d{2}_\w+)\s*\|\s*(\d+)\s*\|\s*([^|]+)\|\s*(\S+)\s*$/);
  if(m)add('SQL aislado',m[1],'Aserciones suite',m[2]+' '+m[3].trim(),sql.includes('PASS: 10 casos SQL')?'PASS':'NO_VERIFICADO','resultado_sql_compose_QA.txt',m[4]+'; rollback a cero');
@@ -25,7 +26,7 @@ add('Gemini API real','G00','Generacion inicial','HTTP '+g.previous_generation_a
 const portable='resultado_portable_QA.json';
 if(fs.existsSync(path.join(__dirname,portable))){let p=read(portable);http('Compose portable',p.http_smoke,portable);}
 const sources=[...new Set(rows.map(r=>r.source))].sort();
-const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')}));
+const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(canonical(p)).digest('hex')}));
 const pending=[
  {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
  {id:'RAG-REAL-N8N',status:'PENDIENTE',detail:'API real independiente aprobada; no acredita integracion completa.'},
