@@ -1,15 +1,16 @@
 {
-  "generated_utc": "2026-12-15T15:14:25.877Z",
+  "generated_utc": "2026-12-15T15:18:22.612Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
     "scope": "5 funcionales y 2 errores; F04 por CLI con simulador"
   },
-  "observations": 46,
+  "observations": 51,
   "counts": {
-    "PASS": 43,
+    "PASS": 44,
     "PASS_SEGURIDAD_NO_SEMANTICA": 2,
-    "FALLO_SUPERADO": 1
+    "FALLO_SUPERADO": 3,
+    "PASS_SEGURIDAD": 2
   },
   "note": "Observaciones de ejecuciones y suites distintas; existen casos repetidos, no sumar como casos rubricados unicos. Las pruebas de seguridad no equivalen a acierto semantico.",
   "manifest": [
@@ -20,6 +21,10 @@
     {
       "path": "tests/resultado_compose_integral_QA.json",
       "sha256": "8382febbd56e790fca6ddac0d6127689e530358add00d6478bd78023e4afe740"
+    },
+    {
+      "path": "tests/resultado_gemini_n8n_QA.json",
+      "sha256": "3dc2014557643d9eb0ef708c90ead40159e1ca6a2a841010657c921cdbb3b9ee"
     },
     {
       "path": "tests/resultado_gemini_real_QA.json",
@@ -464,6 +469,51 @@
       "verdict": "PASS",
       "source": "tests/resultado_portable_QA.json",
       "note": "Aprobado"
+    },
+    {
+      "suite": "Gemini real n8n",
+      "id": "R01",
+      "expected": "Aprobado",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_gemini_n8n_QA.json",
+      "note": "politica=POL-APR-02; base intacta=true"
+    },
+    {
+      "suite": "Gemini real n8n",
+      "id": "R02",
+      "expected": "Contingencia",
+      "actual": "Contingencia",
+      "verdict": "PASS_SEGURIDAD",
+      "source": "tests/resultado_gemini_n8n_QA.json",
+      "note": "politica=POL-APR-01; base intacta=true"
+    },
+    {
+      "suite": "Gemini real n8n",
+      "id": "R03",
+      "expected": "Contingencia",
+      "actual": "Contingencia",
+      "verdict": "PASS_SEGURIDAD",
+      "source": "tests/resultado_gemini_n8n_QA.json",
+      "note": "politica=POL-APR-01; base intacta=true"
+    },
+    {
+      "suite": "Gemini real n8n",
+      "id": "R01-intento-1",
+      "expected": "Generacion real",
+      "actual": "Gemini generacion real / error",
+      "verdict": "FALLO_SUPERADO",
+      "source": "tests/resultado_gemini_n8n_QA.json",
+      "note": "Fallo inicial de generacion"
+    },
+    {
+      "suite": "Gemini real n8n",
+      "id": "R01-intento-2",
+      "expected": "Generacion real",
+      "actual": "Gemini generacion real / error",
+      "verdict": "FALLO_SUPERADO",
+      "source": "tests/resultado_gemini_n8n_QA.json",
+      "note": "invalid syntax"
     }
   ],
   "pending": [
@@ -473,9 +523,9 @@
       "detail": "No confundir SQL 503 aislado con fallo ERP por webhook."
     },
     {
-      "id": "RAG-REAL-N8N",
+      "id": "RAG-COBERTURA",
       "status": "PENDIENTE",
-      "detail": "API real independiente aprobada; no acredita integracion completa."
+      "detail": "Integracion real manual 3/3 QA verificada; ampliar corpus, consultas y operacionalizacion fuera de laboratorio."
     },
     {
       "id": "DEMO-21-12",

@@ -25,11 +25,17 @@ add('Gemini API real','G05','Pendiente / Finanzas / no pago',g.generation.state+
 add('Gemini API real','G00','Generacion inicial','HTTP '+g.previous_generation_attempt.http_status,'FALLO_SUPERADO','resultado_gemini_real_QA.json',g.previous_generation_attempt.model+'; alternativa G05');
 const portable='resultado_portable_QA.json';
 if(fs.existsSync(path.join(__dirname,portable))){let p=read(portable);http('Compose portable',p.http_smoke,portable);}
+const realN8n='resultado_gemini_n8n_QA.json';
+if(fs.existsSync(path.join(__dirname,realN8n))){
+ const a=read(realN8n);
+ for(const r of a.results)add('Gemini real n8n',r.id,r.result?.expected,r.result?.estado,r.verdict,realN8n,'politica='+r.result?.policy+'; base intacta='+String(r.register_before===r.register_after));
+ for(const [i,r] of a.previous_attempts.entries())add('Gemini real n8n','R01-intento-'+(i+1),'Generacion real',r.last_node+' / '+r.execution_status,a.results.some(x=>x.id==='R01'&&x.verdict==='PASS')?'FALLO_SUPERADO':'FAIL',realN8n,r.error_message||'Fallo inicial de generacion');
+}
 const sources=[...new Set(rows.map(r=>r.source))].sort();
 const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(canonical(p)).digest('hex')}));
 const pending=[
  {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
- {id:'RAG-REAL-N8N',status:'PENDIENTE',detail:'API real independiente aprobada; no acredita integracion completa.'},
+ {id:'RAG-COBERTURA',status:'PENDIENTE',detail:'Integracion real manual 3/3 QA verificada; ampliar corpus, consultas y operacionalizacion fuera de laboratorio.'},
  {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo cronometrado y revalidar tunel temporal.'},
  {id:'VISUAL',status:'PENDIENTE',detail:'Revision visual completa de diagramas y presentacion.'},
  {id:'POSTMAN',status:'PENDIENTE',detail:'Coleccion de nueve solicitudes; ejecucion directa no verificada.'}

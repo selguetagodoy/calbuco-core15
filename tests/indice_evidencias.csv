@@ -45,3 +45,8 @@
 "Compose portable","duplicado","200","200","PASS","tests/resultado_portable_QA.json","Pendiente"
 "Compose portable","ilegible","422","422","PASS","tests/resultado_portable_QA.json","Contingencia"
 "Compose portable","decision","200","200","PASS","tests/resultado_portable_QA.json","Aprobado"
+"Gemini real n8n","R01","Aprobado","Aprobado","PASS","tests/resultado_gemini_n8n_QA.json","politica=POL-APR-02; base intacta=true"
+"Gemini real n8n","R02","Contingencia","Contingencia","PASS_SEGURIDAD","tests/resultado_gemini_n8n_QA.json","politica=POL-APR-01; base intacta=true"
+"Gemini real n8n","R03","Contingencia","Contingencia","PASS_SEGURIDAD","tests/resultado_gemini_n8n_QA.json","politica=POL-APR-01; base intacta=true"
+"Gemini real n8n","R01-intento-1","Generacion real","Gemini generacion real / error","FALLO_SUPERADO","tests/resultado_gemini_n8n_QA.json","Fallo inicial de generacion"
+"Gemini real n8n","R01-intento-2","Generacion real","Gemini generacion real / error","FALLO_SUPERADO","tests/resultado_gemini_n8n_QA.json","invalid syntax"
