@@ -1,0 +1,59 @@
+name: QA portable - synthetic laboratory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/**'
+      - 'sql/**'
+      - 'workflows/**'
+      - 'tests/bootstrap_clean_qa.ps1'
+      - 'tests/rag_clean_qa.cjs'
+      - 'docker-compose.yml'
+      - '.env.example'
+      - '.github/workflows/qa-portable.yml'
+permissions:
+  contents: read
+jobs:
+  clean-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      QA_PROJECT: calbuco-core15-fullqa-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce four-service synthetic QA
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./tests/bootstrap_clean_qa.ps1 -Project $env:QA_PROJECT -Port 5698 2>&1 | Tee-Object -FilePath ci-compose.log
+          if ($LASTEXITCODE -ne 0) { throw 'Compose reproduction failed' }
+          $log = Get-Content ci-compose.log -Raw
+          if ($log -notmatch 'FULL_COMPOSE_SMOKE_PASS') { throw 'No completion marker' }
+          $rows = @(Get-Content ci-compose.log | Where-Object { $_ -match '^\{"id":' } | ForEach-Object { $_ | ConvertFrom-Json })
+          if ($rows.Count -ne 6 -or @($rows | Where-Object { -not $_.pass }).Count) { throw 'HTTP suite incomplete' }
+          $a = $rows | Where-Object id -eq 'alta'
+          $b = $rows | Where-Object id -eq 'duplicado'
+          if ($a.result.fecha_aviso -ne $b.result.fecha_aviso -or $b.result.nuevo -ne $false) { throw 'Idempotence failure' }
+          $data = [ordered]@{ commit=$env:GITHUB_SHA; runner=$env:RUNNER_OS; run_id=$env:GITHUB_RUN_ID; scope='Clean independent CI runner; synthetic ERP/Gemini only'; http_smoke=$rows; duplicate_date_preserved=$true; status='PASS'; checked_utc=(Get-Date).ToUniversalTime().ToString('o') }
+          $data | ConvertTo-Json -Depth 12 | Set-Content ci-compose-evidence.json -Encoding utf8
+      - name: Reproduce RAG read-only checks
+        run: |
+          node tests/rag_clean_qa.cjs "$QA_PROJECT" ci-rag-evidence.json
+      - name: Preserve sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core15-independent-qa
+          path: |
+            ci-compose-evidence.json
+            ci-rag-evidence.json
+          if-no-files-found: warn
+      - name: Dispose ephemeral QA resources
+        if: always()
+        shell: bash
+        run: |
+          # Only the fresh project of this ephemeral CI runner.
+          docker ps -aq --filter "label=com.docker.compose.project=$QA_PROJECT" | xargs -r docker rm -f
+          docker volume ls -q --filter "label=com.docker.compose.project=$QA_PROJECT" | xargs -r docker volume rm
+          docker network ls -q --filter "label=com.docker.compose.project=$QA_PROJECT" | xargs -r docker network rm
