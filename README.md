@@ -34,3 +34,5 @@ Corte 15/12/2026: 9 pruebas HTTP internas satisfactorias (incluidas 3 de autenti
 - demo/gateway.cjs: proxy restringido al alta sintética; limita los campos, los folios, los proveedores, el tamaño y la frecuencia de solicitudes. La autenticación del webhook se mantiene. El editor y Finanzas no se publican.
 - QA local: GET /health = 200; GET / = 404; GET /webhook/calbuco-final-decision = 404; POST /webhook/calbuco-final-alta sin credencial = 403.
 - Cloudflare Quick Tunnel 2026.12.0: intento de aprovisionamiento devuelto como 429 Tunnelstore request failed. No hay URL HTTPS pública validada. El túnel temporal no debe considerarse despliegue permanente.
+## Instalación reproducible
+Consultar [instalación y reproducción](docs/instalacion.md). Se agregó docker-compose.yml, inicialización de roles y evidencia de instalación nueva de PostgreSQL/pgvector (10/10 SQL). El arranque completo desde Compose permanece pendiente. Resultados HTTP de laboratorio: tests/resultado_http_QA.json.

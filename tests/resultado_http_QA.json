@@ -1,0 +1,121 @@
+[
+    {
+        "id":  "S01_sin_clave",
+        "expected":  403,
+        "actual":  403,
+        "pass":  true,
+        "body":  {
+                     "message":  "Authorization data is wrong!"
+                 }
+    },
+    {
+        "id":  "S02_clave_incorrecta",
+        "expected":  403,
+        "actual":  403,
+        "pass":  true,
+        "body":  {
+                     "message":  "Authorization data is wrong!"
+                 }
+    },
+    {
+        "id":  "S03_clave_ingreso_en_finanzas",
+        "expected":  403,
+        "actual":  403,
+        "pass":  true,
+        "body":  {
+                     "message":  "Authorization data is wrong!"
+                 }
+    },
+    {
+        "id":  "F01_alta",
+        "expected":  201,
+        "actual":  201,
+        "pass":  true,
+        "body":  {
+                     "http":  201,
+                     "nuevo":  true,
+                     "estado":  "Pendiente",
+                     "motivo":  "REGISTRADO",
+                     "correlacion":  "1",
+                     "fecha_aviso":  "2026-12-15T13:01:16.627569+00:00",
+                     "requiere_finanzas":  true,
+                     "decision_financiera_ejecutada":  false
+                 }
+    },
+    {
+        "id":  "F02_limite",
+        "expected":  201,
+        "actual":  201,
+        "pass":  true,
+        "body":  {
+                     "http":  201,
+                     "nuevo":  true,
+                     "estado":  "Tramite habitual",
+                     "motivo":  "REGISTRADO",
+                     "correlacion":  "2",
+                     "fecha_aviso":  "2026-12-15T13:01:16.91979+00:00",
+                     "requiere_finanzas":  false,
+                     "decision_financiera_ejecutada":  false
+                 }
+    },
+    {
+        "id":  "F03_duplicado",
+        "expected":  200,
+        "actual":  200,
+        "pass":  true,
+        "body":  {
+                     "http":  200,
+                     "nuevo":  false,
+                     "estado":  "Pendiente",
+                     "motivo":  "DUPLICADO_IDENTICO",
+                     "correlacion":  "3",
+                     "fecha_aviso":  "2026-12-15T13:01:16.627569+00:00",
+                     "requiere_finanzas":  true,
+                     "decision_financiera_ejecutada":  false
+                 }
+    },
+    {
+        "id":  "E01_ilegible",
+        "expected":  422,
+        "actual":  422,
+        "pass":  true,
+        "body":  {
+                     "http":  422,
+                     "nuevo":  false,
+                     "estado":  "Contingencia",
+                     "motivo":  "DATOS_INVALIDOS",
+                     "correlacion":  "4",
+                     "fecha_aviso":  null,
+                     "requiere_finanzas":  false,
+                     "decision_financiera_ejecutada":  false
+                 }
+    },
+    {
+        "id":  "F05_decision",
+        "expected":  200,
+        "actual":  200,
+        "pass":  true,
+        "body":  {
+                     "http":  200,
+                     "estado":  "Aprobado",
+                     "motivo":  "DECISION_REGISTRADA",
+                     "correlacion":  "5",
+                     "fecha_decision":  "2026-12-15T13:01:17.304131+00:00",
+                     "decision_financiera_ejecutada":  true
+                 }
+    },
+    {
+        "id":  "E03_decision_conflictiva",
+        "expected":  409,
+        "actual":  409,
+        "pass":  true,
+        "body":  {
+                     "http":  409,
+                     "estado":  "Contingencia",
+                     "motivo":  "ESTADO_NO_PENDIENTE_O_CONFLICTO",
+                     "correlacion":  "6",
+                     "fecha_decision":  "2026-12-15T13:01:17.304131+00:00",
+                     "decision_financiera_ejecutada":  false
+                 }
+    }
+]
