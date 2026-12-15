@@ -30,3 +30,7 @@ psql -v ON_ERROR_STOP=1 -f tests/qa_sql.sql
 ```
 ## Evidencia y lÃ­mites
 Corte 15/12/2026: 9 pruebas HTTP internas satisfactorias (incluidas 3 de autenticaciÃ³n), 10 casos SQL y 9 unitarias JavaScript. La prueba F04-RAG integrada pasÃ³ en modo QA con simulador Gemini: consultÃ³ F-802 Aprobado en el registro transaccional sin escritura, con POL-APR-02 y distancia 0. Evidencia en tests/resultado_RAG_QA.json. La publicaciÃ³n HTTPS y el fallo ERP integrado siguen pendientes. No se afirma despliegue pÃºblico ni conformidad final de seguridad. El ERP de laboratorio y la IA simulada no son servicios productivos.
+## Pasarela de demostración HTTPS (15/12/2026)
+- demo/gateway.cjs: proxy restringido al alta sintética; limita los campos, los folios, los proveedores, el tamaño y la frecuencia de solicitudes. La autenticación del webhook se mantiene. El editor y Finanzas no se publican.
+- QA local: GET /health = 200; GET / = 404; GET /webhook/calbuco-final-decision = 404; POST /webhook/calbuco-final-alta sin credencial = 403.
+- Cloudflare Quick Tunnel 2026.12.0: intento de aprovisionamiento devuelto como 429 Tunnelstore request failed. No hay URL HTTPS pública validada. El túnel temporal no debe considerarse despliegue permanente.
