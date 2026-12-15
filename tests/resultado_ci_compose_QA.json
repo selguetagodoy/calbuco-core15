@@ -1,0 +1,98 @@
+{
+  "commit": "ab314fef8583354bbc583bc3bb82dfa2ddd86ae7",
+  "runner": "Linux",
+  "run_id": "49584576810",
+  "scope": "Clean independent CI runner; synthetic ERP/Gemini only",
+  "http_smoke": [
+    {
+      "id": "no_auth",
+      "expected": 403,
+      "actual": 403,
+      "pass": true,
+      "result": {
+        "message": "Authorization data is wrong!"
+      }
+    },
+    {
+      "id": "alta",
+      "expected": 201,
+      "actual": 201,
+      "pass": true,
+      "result": {
+        "http": 201,
+        "nuevo": true,
+        "estado": "Pendiente",
+        "motivo": "REGISTRADO",
+        "correlacion": "1",
+        "fecha_aviso": "2026-12-15T16:06:59.356863+00:00",
+        "requiere_finanzas": true,
+        "decision_financiera_ejecutada": false
+      }
+    },
+    {
+      "id": "limite",
+      "expected": 201,
+      "actual": 201,
+      "pass": true,
+      "result": {
+        "http": 201,
+        "nuevo": true,
+        "estado": "Tramite habitual",
+        "motivo": "REGISTRADO",
+        "correlacion": "2",
+        "fecha_aviso": "2026-12-15T16:06:59.483155+00:00",
+        "requiere_finanzas": false,
+        "decision_financiera_ejecutada": false
+      }
+    },
+    {
+      "id": "duplicado",
+      "expected": 200,
+      "actual": 200,
+      "pass": true,
+      "result": {
+        "http": 200,
+        "nuevo": false,
+        "estado": "Pendiente",
+        "motivo": "DUPLICADO_IDENTICO",
+        "correlacion": "3",
+        "fecha_aviso": "2026-12-15T16:06:59.356863+00:00",
+        "requiere_finanzas": true,
+        "decision_financiera_ejecutada": false
+      }
+    },
+    {
+      "id": "ilegible",
+      "expected": 422,
+      "actual": 422,
+      "pass": true,
+      "result": {
+        "http": 422,
+        "nuevo": false,
+        "estado": "Contingencia",
+        "motivo": "DATOS_INVALIDOS",
+        "correlacion": "4",
+        "fecha_aviso": null,
+        "requiere_finanzas": false,
+        "decision_financiera_ejecutada": false
+      }
+    },
+    {
+      "id": "decision",
+      "expected": 200,
+      "actual": 200,
+      "pass": true,
+      "result": {
+        "http": 200,
+        "estado": "Aprobado",
+        "motivo": "DECISION_REGISTRADA",
+        "correlacion": "5",
+        "fecha_decision": "2026-12-15T16:06:59.735275+00:00",
+        "decision_financiera_ejecutada": true
+      }
+    }
+  ],
+  "duplicate_date_preserved": true,
+  "status": "PASS",
+  "checked_utc": "2026-12-15T16:07:00.0405860Z"
+}

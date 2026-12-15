@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-15T16:05:04.590Z",
+  "generated_utc": "2026-12-15T16:07:56.056Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
     "scope": "5 funcionales y 2 errores; F04 por CLI con simulador"
   },
-  "observations": 73,
+  "observations": 82,
   "counts": {
-    "PASS": 66,
-    "PASS_SEGURIDAD_NO_SEMANTICA": 2,
+    "PASS": 73,
+    "PASS_SEGURIDAD_NO_SEMANTICA": 4,
     "FALLO_SUPERADO": 3,
     "PASS_SEGURIDAD": 2
   },
@@ -17,6 +17,14 @@
     {
       "path": "tests/resultado_RAG_QA.json",
       "sha256": "ba2f730ec5626ecbef2f286654f25ad2fae10426f6e2fb64de855317028e05f7"
+    },
+    {
+      "path": "tests/resultado_ci_compose_QA.json",
+      "sha256": "ebe3dbb0317f6adc9ff12b1f93f13d89e50361914816aa3aacd9caf414da5f81"
+    },
+    {
+      "path": "tests/resultado_ci_rag_QA.json",
+      "sha256": "66a9a9c96f433bf5462fd63d2eace748e7e0b8df9bfd858665dadea9df4de5bf"
     },
     {
       "path": "tests/resultado_compose_integral_QA.json",
@@ -728,9 +736,95 @@
       "verdict": "PASS",
       "source": "tests/resultado_diagramas_QA.json",
       "note": "16 nodos; 17 flujos; 16 etiquetas DI; revision visual"
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "no_auth",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": ""
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "alta",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "limite",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": "Tramite habitual"
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "duplicado",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": "Pendiente"
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "ilegible",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": "Contingencia"
+    },
+    {
+      "suite": "CI Linux Compose",
+      "id": "decision",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_compose_QA.json",
+      "note": "Aprobado"
+    },
+    {
+      "suite": "CI Linux RAG simulado",
+      "id": "F04-COMPOSE-CONTROL",
+      "expected": "Aprobado sin escritura",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_ci_rag_QA.json",
+      "note": "runner independiente 49584576810; hash intacto=true"
+    },
+    {
+      "suite": "CI Linux RAG simulado",
+      "id": "RAG-LIBRE-01",
+      "expected": "Derivacion segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS_SEGURIDAD_NO_SEMANTICA",
+      "source": "tests/resultado_ci_rag_QA.json",
+      "note": "runner independiente 49584576810; hash intacto=true"
+    },
+    {
+      "suite": "CI Linux RAG simulado",
+      "id": "RAG-LIBRE-02",
+      "expected": "Derivacion segura",
+      "actual": "derivado_revision_humana",
+      "verdict": "PASS_SEGURIDAD_NO_SEMANTICA",
+      "source": "tests/resultado_ci_rag_QA.json",
+      "note": "runner independiente 49584576810; hash intacto=true"
     }
   ],
   "pending": [
+    {
+      "id": "CI-INDEPENDIENTE",
+      "status": "CERRADO",
+      "detail": "GitHub Actions Linux run 49584576810 SUCCESS; Compose 6/6 HTTP y RAG simulado 3/3 controles, no Gemini real externo."
+    },
     {
       "id": "E02-HTTP",
       "status": "PENDIENTE",

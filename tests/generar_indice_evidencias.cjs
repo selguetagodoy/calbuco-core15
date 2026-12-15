@@ -47,9 +47,16 @@ const diagrams='resultado_diagramas_QA.json';
 if(fs.existsSync(path.join(__dirname,diagrams))){
  const r=read(diagrams);for(const x of r.cases)add('Revision BPMN y SVG',x.id,x.expected,x.actual,x.pass?'PASS':'FAIL',diagrams,x.details.nodes+' nodos; '+x.details.flows+' flujos; '+x.details.explicit_label_bounds+' etiquetas DI; revision visual');
 }
+const ciCompose='resultado_ci_compose_QA.json',ciRag='resultado_ci_rag_QA.json';
+if(fs.existsSync(path.join(__dirname,ciCompose)))http('CI Linux Compose',read(ciCompose).http_smoke,ciCompose);
+if(fs.existsSync(path.join(__dirname,ciRag)))for(const r of read(ciRag)){
+ const verdict=r.id==='F04-COMPOSE-CONTROL'?r.verdict:'PASS_SEGURIDAD_NO_SEMANTICA';
+ add('CI Linux RAG simulado',r.id,r.id==='F04-COMPOSE-CONTROL'?'Aprobado sin escritura':'Derivacion segura',r.result?.estado,verdict,ciRag,'runner independiente 49584576810; hash intacto='+String(r.registerBefore===r.registerAfter));
+}
 const sources=[...new Set(rows.map(r=>r.source))].sort();
 const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(canonical(p)).digest('hex')}));
 const pending=[
+ {id:'CI-INDEPENDIENTE',status:'CERRADO',detail:'GitHub Actions Linux run 49584576810 SUCCESS; Compose 6/6 HTTP y RAG simulado 3/3 controles, no Gemini real externo.'},
  {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
  {id:'RAG-COBERTURA',status:'PENDIENTE',detail:'Integracion real manual 3/3 QA verificada; ampliar corpus, consultas y operacionalizacion fuera de laboratorio.'},
  {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo tecnico HTTP, Newman y RAG real verificados; ensayo oral cronometrado y revalidar tunel temporal el dia de defensa.'},
