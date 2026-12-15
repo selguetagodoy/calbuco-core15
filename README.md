@@ -39,3 +39,6 @@ Consultar [instalación y reproducción](docs/instalacion.md). Se agregó docker
 
 ## Diagramas y requisitos
 Consultar [modelos AS-IS, TO-BE, arquitectura y modelo relacional](docs/diagramas/README.md) y [diccionario de datos](docs/diccionario_datos.md). Los BPMN contienen DI y fueron comprobados estructuralmente; no se declaran ejecutables. La vista SVG no es evidencia de ejecución.
+
+### Evaluación RAG en instalación Compose limpia
+15/12/2026: F04-COMPOSE-CONTROL recuperó F-812, Aprobado, POL-APR-02, distancia 0, ERP vigente, sin escritura. RAG-LIBRE-01 (consulta válida sin override) y RAG-LIBRE-02 (consulta ajena) superaron el control conservador de seguridad mediante derivación humana; la primera no resolvió semánticamente la consulta válida. La distancia fue 44,9801 y 45,3924 respectivamente, sobre el umbral 20. Las tres ejecuciones conservaron la misma huella del registro. No se acredita calidad semántica del modelo real: Gemini continúa simulado. Evidencia: tests/resultado_rag_compose_QA.json.
