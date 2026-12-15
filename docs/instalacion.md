@@ -39,4 +39,7 @@ Verificar GET http://127.0.0.1:5696/health, POST /webhook/calbuco-final-alta con
 
 ## Evidencia y límites al 15/12/2026
 docker compose config --quiet: PASS. Nueva DB pgvector en proyecto calbuco-core15-compose-check-1512: healthy, extensión vector y roles presentes. Privilegios del lector: SELECT=true, UPDATE=false, EXECUTE registrar_aviso=false. Suite SQL: 10/10, rollback a cero.
-El arranque integrado de los cuatro servicios con Compose, las credenciales reasociadas, la carga vectorial y la prueba HTTP completa en instalación limpia siguen pendientes. La evidencia funcional previa corresponde a un entorno Docker QA creado por separado. El túnel Quick Tunnel devolvió 429. No se declara despliegue público.
+El 15/12/2026 se validó adicionalmente una instalación limpia de los cuatro servicios desde Compose (proyecto calbuco-core15-fullqa-r2-1512): nueve credenciales, tres workflows importados, dos publicados, cuatro vectores de 3072 dimensiones y seis solicitudes HTTP de humo satisfactorias. La primera ejecución devolvió 404 por registro tardío de webhooks; se corrigió la espera de disponibilidad. La evidencia depurada está en tests/resultado_compose_integral_QA.json. La prueba E02 y HTTPS externo siguen pendientes. El túnel Quick Tunnel devolvió 429. No se declara despliegue público.
+
+## Reproducción automatizada Windows
+Ejecutar tests/bootstrap_clean_qa.ps1 con parámetro -Simulator apuntando al simulador adaptado local y -Project único. Requiere imágenes locales y puerto de demo libre. Genera credenciales efímeras de QA; no modifica proyectos existentes. No es una instalación productiva.

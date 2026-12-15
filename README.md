@@ -35,4 +35,7 @@ Corte 15/12/2026: 9 pruebas HTTP internas satisfactorias (incluidas 3 de autenti
 - QA local: GET /health = 200; GET / = 404; GET /webhook/calbuco-final-decision = 404; POST /webhook/calbuco-final-alta sin credencial = 403.
 - Cloudflare Quick Tunnel 2026.12.0: intento de aprovisionamiento devuelto como 429 Tunnelstore request failed. No hay URL HTTPS pública validada. El túnel temporal no debe considerarse despliegue permanente.
 ## Instalación reproducible
-Consultar [instalación y reproducción](docs/instalacion.md). Se agregó docker-compose.yml, inicialización de roles y evidencia de instalación nueva de PostgreSQL/pgvector (10/10 SQL). El arranque completo desde Compose permanece pendiente. Resultados HTTP de laboratorio: tests/resultado_http_QA.json.
+Consultar [instalación y reproducción](docs/instalacion.md). Se agregó docker-compose.yml, inicialización de roles y evidencia de instalación nueva de PostgreSQL/pgvector (10/10 SQL). El arranque completo desde Compose pasó seis pruebas HTTP de humo en una instalación limpia; ver tests/resultado_compose_integral_QA.json. Resultados HTTP de laboratorio: tests/resultado_http_QA.json.
+
+## Diagramas y requisitos
+Consultar [modelos AS-IS, TO-BE, arquitectura y modelo relacional](docs/diagramas/README.md) y [diccionario de datos](docs/diccionario_datos.md). Los BPMN contienen DI y fueron comprobados estructuralmente; no se declaran ejecutables. La vista SVG no es evidencia de ejecución.

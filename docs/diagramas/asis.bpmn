@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_asis" targetNamespace="https://calbuco.example/bpmn/core15">
+<bpmn:process id="Process_asis" name="AS-IS | Seguimiento manual de aprobaciones" isExecutable="false"><bpmn:documentation>Proceso de referencia del caso B, según el informe de los avances.</bpmn:documentation><bpmn:laneSet id="LaneSet_asis">
+<bpmn:lane id="lane_adq" name="Adquisiciones"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>registro</bpmn:flowNodeRef><bpmn:flowNodeRef>umbral</bpmn:flowNodeRef><bpmn:flowNodeRef>habitual</bpmn:flowNodeRef><bpmn:flowNodeRef>endhabit</bpmn:flowNodeRef><bpmn:flowNodeRef>aviso</bpmn:flowNodeRef><bpmn:flowNodeRef>buscar</bpmn:flowNodeRef><bpmn:flowNodeRef>actualizar</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="lane_fin" name="Finanzas"><bpmn:flowNodeRef>decision</bpmn:flowNodeRef><bpmn:flowNodeRef>respuesta</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="start" name="Documento recibido"><bpmn:outgoing>f1</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="registro" name="Registrar documento en planilla"><bpmn:incoming>f1</bpmn:incoming><bpmn:outgoing>f2</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="umbral" name="¿Monto &gt; $500.000?"><bpmn:incoming>f2</bpmn:incoming><bpmn:outgoing>f3</bpmn:outgoing><bpmn:outgoing>f5</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="habitual" name="Trámite habitual"><bpmn:incoming>f3</bpmn:incoming><bpmn:outgoing>f4</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="endhabit" name="Fin"><bpmn:incoming>f4</bpmn:incoming></bpmn:endEvent>
+<bpmn:sendTask id="aviso" name="Enviar aviso a Finanzas"><bpmn:incoming>f5</bpmn:incoming><bpmn:outgoing>f6</bpmn:outgoing></bpmn:sendTask>
+<bpmn:userTask id="decision" name="Evaluar y decidir sobre el documento"><bpmn:incoming>f6</bpmn:incoming><bpmn:outgoing>f7</bpmn:outgoing></bpmn:userTask>
+<bpmn:sendTask id="respuesta" name="Enviar decisión"><bpmn:incoming>f7</bpmn:incoming><bpmn:outgoing>f8</bpmn:outgoing></bpmn:sendTask>
+<bpmn:userTask id="buscar" name="Buscar respuesta y asociar folio"><bpmn:incoming>f8</bpmn:incoming><bpmn:outgoing>f9</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="actualizar" name="Actualizar estado y fecha"><bpmn:incoming>f9</bpmn:incoming><bpmn:outgoing>f10</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="end" name="Decisión registrada"><bpmn:incoming>f10</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="f1" name="" sourceRef="start" targetRef="registro"/>
+<bpmn:sequenceFlow id="f2" name="" sourceRef="registro" targetRef="umbral"/>
+<bpmn:sequenceFlow id="f3" name="No" sourceRef="umbral" targetRef="habitual"/>
+<bpmn:sequenceFlow id="f4" name="" sourceRef="habitual" targetRef="endhabit"/>
+<bpmn:sequenceFlow id="f5" name="Sí" sourceRef="umbral" targetRef="aviso"/>
+<bpmn:sequenceFlow id="f6" name="" sourceRef="aviso" targetRef="decision"/>
+<bpmn:sequenceFlow id="f7" name="" sourceRef="decision" targetRef="respuesta"/>
+<bpmn:sequenceFlow id="f8" name="" sourceRef="respuesta" targetRef="buscar"/>
+<bpmn:sequenceFlow id="f9" name="" sourceRef="buscar" targetRef="actualizar"/>
+<bpmn:sequenceFlow id="f10" name="" sourceRef="actualizar" targetRef="end"/>
+</bpmn:process><bpmndi:BPMNDiagram id="Diagram_asis"><bpmndi:BPMNPlane id="Plane_asis" bpmnElement="Process_asis">
+<bpmndi:BPMNShape id="shape_lane_adq" bpmnElement="lane_adq" isHorizontal="true"><dc:Bounds x="30" y="80" width="1460" height="245"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_lane_fin" bpmnElement="lane_fin" isHorizontal="true"><dc:Bounds x="30" y="325" width="1460" height="140"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_start" bpmnElement="start"><dc:Bounds x="83" y="177" width="38" height="38"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_registro" bpmnElement="registro"><dc:Bounds x="156" y="156" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_umbral" bpmnElement="umbral"><dc:Bounds x="355" y="172" width="48" height="48"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_habitual" bpmnElement="habitual"><dc:Bounds x="448" y="92" width="150" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_endhabit" bpmnElement="endhabit"><dc:Bounds x="645" y="108" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_aviso" bpmnElement="aviso"><dc:Bounds x="448" y="222" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_decision" bpmnElement="decision"><dc:Bounds x="648" y="354" width="185" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_respuesta" bpmnElement="respuesta"><dc:Bounds x="875" y="354" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_buscar" bpmnElement="buscar"><dc:Bounds x="860" y="222" width="165" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_actualizar" bpmnElement="actualizar"><dc:Bounds x="1080" y="222" width="165" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_end" bpmnElement="end"><dc:Bounds x="1330" y="245" width="38" height="38"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="edge_f1" bpmnElement="f1"><di:waypoint x="121" y="196"/><di:waypoint x="156" y="196"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f2" bpmnElement="f2"><di:waypoint x="316" y="196"/><di:waypoint x="355" y="196"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f3" bpmnElement="f3"><di:waypoint x="403" y="196"/><di:waypoint x="425" y="196"/><di:waypoint x="425" y="126"/><di:waypoint x="448" y="126"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f4" bpmnElement="f4"><di:waypoint x="598" y="126"/><di:waypoint x="645" y="126"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f5" bpmnElement="f5"><di:waypoint x="379" y="220"/><di:waypoint x="379" y="262"/><di:waypoint x="448" y="262"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f6" bpmnElement="f6"><di:waypoint x="598" y="262"/><di:waypoint x="623" y="262"/><di:waypoint x="623" y="394"/><di:waypoint x="648" y="394"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f7" bpmnElement="f7"><di:waypoint x="833" y="394"/><di:waypoint x="875" y="394"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f8" bpmnElement="f8"><di:waypoint x="950" y="354"/><di:waypoint x="950" y="302"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f9" bpmnElement="f9"><di:waypoint x="1025" y="262"/><di:waypoint x="1080" y="262"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_f10" bpmnElement="f10"><di:waypoint x="1245" y="262"/><di:waypoint x="1330" y="264"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

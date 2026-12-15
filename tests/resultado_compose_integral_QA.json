@@ -1,0 +1,114 @@
+{
+    "project":  "calbuco-core15-fullqa-r2-1512",
+    "date_utc":  "2026-12-15",
+    "services":  [
+                     "api",
+                     "db",
+                     "n8n",
+                     "gateway"
+                 ],
+    "workflows_imported":  3,
+    "workflows_published":  2,
+    "credentials_count":  9,
+    "policies":  4,
+    "vector_dimensions":  3072,
+    "http_smoke":  [
+                       {
+                           "id":  "no_auth",
+                           "expected":  403,
+                           "actual":  403,
+                           "pass":  true,
+                           "result":  {
+                                          "message":  "Authorization data is wrong!"
+                                      }
+                       },
+                       {
+                           "id":  "alta",
+                           "expected":  201,
+                           "actual":  201,
+                           "pass":  true,
+                           "result":  {
+                                          "http":  201,
+                                          "nuevo":  true,
+                                          "estado":  "Pendiente",
+                                          "motivo":  "REGISTRADO",
+                                          "correlacion":  "1",
+                                          "fecha_aviso":  "2026-12-15T13:49:26.049758+00:00",
+                                          "requiere_finanzas":  true,
+                                          "decision_financiera_ejecutada":  false
+                                      }
+                       },
+                       {
+                           "id":  "limite",
+                           "expected":  201,
+                           "actual":  201,
+                           "pass":  true,
+                           "result":  {
+                                          "http":  201,
+                                          "nuevo":  true,
+                                          "estado":  "Tramite habitual",
+                                          "motivo":  "REGISTRADO",
+                                          "correlacion":  "2",
+                                          "fecha_aviso":  "2026-12-15T13:49:26.373413+00:00",
+                                          "requiere_finanzas":  false,
+                                          "decision_financiera_ejecutada":  false
+                                      }
+                       },
+                       {
+                           "id":  "duplicado",
+                           "expected":  200,
+                           "actual":  200,
+                           "pass":  true,
+                           "result":  {
+                                          "http":  200,
+                                          "nuevo":  false,
+                                          "estado":  "Pendiente",
+                                          "motivo":  "DUPLICADO_IDENTICO",
+                                          "correlacion":  "3",
+                                          "fecha_aviso":  "2026-12-15T13:49:26.049758+00:00",
+                                          "requiere_finanzas":  true,
+                                          "decision_financiera_ejecutada":  false
+                                      }
+                       },
+                       {
+                           "id":  "ilegible",
+                           "expected":  422,
+                           "actual":  422,
+                           "pass":  true,
+                           "result":  {
+                                          "http":  422,
+                                          "nuevo":  false,
+                                          "estado":  "Contingencia",
+                                          "motivo":  "DATOS_INVALIDOS",
+                                          "correlacion":  "4",
+                                          "fecha_aviso":  null,
+                                          "requiere_finanzas":  false,
+                                          "decision_financiera_ejecutada":  false
+                                      }
+                       },
+                       {
+                           "id":  "decision",
+                           "expected":  200,
+                           "actual":  200,
+                           "pass":  true,
+                           "result":  {
+                                          "http":  200,
+                                          "estado":  "Aprobado",
+                                          "motivo":  "DECISION_REGISTRADA",
+                                          "correlacion":  "5",
+                                          "fecha_decision":  "2026-12-15T13:49:27.356735+00:00",
+                                          "decision_financiera_ejecutada":  true
+                                      }
+                       }
+                   ],
+    "database":  {
+                     "documents":  [
+                                       "F-812|P-101|500001|Aprobado",
+                                       "F-813|P-101|500000|Tramite habitual"
+                                   ],
+                     "events":  5
+                 },
+    "gateway_health":  "ok",
+    "previous_attempt":  "404 before webhook readiness; corrected readiness to require 403 on both webhook routes",
+    "verdict":  "PASS"
+}

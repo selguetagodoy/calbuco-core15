@@ -1,0 +1,23 @@
+flowchart LR
+  A["Adquisiciones / aviso sintético"] --> G["Gateway local: salud y alta"]
+  G --> W["n8n: alta autenticada"]
+  W --> V{"Entrada válida?"}
+  V -->|Sí| E["ERP laboratorio: proveedor"]
+  E --> P["registrar_aviso(jsonb)"]
+  V -->|No| P
+  P --> D[("PostgreSQL: documentos")]
+  P --> L[("Eventos: correlación y resultado")]
+  P --> H["Respuesta controlada"]
+  F["Finanzas / autorización separada"] --> WD["n8n: decisión autenticada"]
+  WD --> PD["registrar_decision(jsonb)"]
+  PD --> D
+  PD --> L
+  Q["Consulta RAG manual QA"] --> R["Lector SQL"]
+  R -->|SELECT| D
+  Q --> EM["Gemini simulado: embedding 3072"]
+  EM --> PV[("pgvector: cuatro políticas")]
+  PV --> AI["Agente y control determinístico"]
+  E -. consulta de solo lectura .-> AI
+  R --> AI
+  AI --> S["Estado observado / derivación"]
+  X["HTTPS público: pendiente"] -. aprovisionamiento pendiente .-> G

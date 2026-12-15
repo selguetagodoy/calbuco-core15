@@ -1,0 +1,43 @@
+classDiagram
+  direction LR
+  class documentos {
+    bigint id PK
+    text folio UK1
+    text proveedor UK1
+    numeric monto
+    timestamptz fecha_aviso
+    text estado
+    timestamptz fecha_decision
+    text decisor
+    text evidencia
+  }
+  class eventos {
+    bigint id PK
+    text correlacion
+    text operacion
+    text folio
+    text proveedor
+    text resultado
+    text detalle
+    timestamptz creado_en
+  }
+  class politicas_aprobacion_casob {
+    int id PK
+    text codigo_politica UK
+    text titulo
+    text texto
+    vector3072 embedding
+  }
+  class pendientes {
+    <<VIEW>>
+    id
+    folio
+    proveedor
+    monto
+    fecha_aviso
+    antiguedad
+    estado
+  }
+  documentos .. eventos : coincidencia lógica por folio y proveedor (sin FK)
+  documentos ..> pendientes : proyección WHERE estado = Pendiente
+  politicas_aprobacion_casob ..> documentos : consulta RAG (sin FK)
