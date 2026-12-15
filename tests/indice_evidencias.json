@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T15:18:22.612Z",
+  "generated_utc": "2026-12-15T15:19:40.953Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
@@ -24,7 +24,7 @@
     },
     {
       "path": "tests/resultado_gemini_n8n_QA.json",
-      "sha256": "3dc2014557643d9eb0ef708c90ead40159e1ca6a2a841010657c921cdbb3b9ee"
+      "sha256": "969964e974e0debf14f814b05de9f911c7674513bea6103d80f086b55ab1d0fd"
     },
     {
       "path": "tests/resultado_gemini_real_QA.json",
