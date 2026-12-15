@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "codigo_politica": "POL-APR-01",
+    "titulo": "Politica de umbral de aprobacion financiera ($500.000 CLP)",
+    "texto": "En Distribuidora Calbuco SpA (Caso B), todo documento valido con proveedor vigente y monto total menor o igual a $500.000 CLP inclusive (como APR-01 por $500.000) sigue el proceso habitual con estado Aprobado sin requerir intervencion de Finanzas. Todo documento valido con monto estrictamente superior a $500.000 CLP (desde $500.001, caso APR-02) queda en estado Pendiente y requiere decision humana obligatoria de la Jefatura de Finanzas. El pago queda fuera de alcance."
+  },
+  {
+    "id": 2,
+    "codigo_politica": "POL-APR-02",
+    "titulo": "Protocolo de control de duplicados y vigencia de fecha de aviso (APR-03)",
+    "texto": "Cada documento en seguimiento se identifica mediante la clave unica compuesta folio + proveedor. Si ingresa un aviso repetido identico sobre un pendiente ya abierto (caso APR-03), el sistema devuelve el estado actual sin crear una segunda fila, sin emitir una nueva notificacion y sin reiniciar la fecha_aviso original para preservar la medicion de antiguedad. Si el reenvio presenta diferencias de monto o estado (APR-03B), se deriva a Adquisiciones sin alterar el registro previo."
+  },
+  {
+    "id": 3,
+    "codigo_politica": "POL-APR-03",
+    "titulo": "Tratamiento de montos ilegibles, nulos o proveedor suspendido (Contingencia APR-04)",
+    "texto": "Todo documento cuyo monto total sea nulo, ilegible, negativo, decimal ambiguo o no verificable en el texto fuente (caso APR-04), asi como cualquier documento asociado a un proveedor suspendido (como P-103) o cuya consulta al ERP falle tras los reintentos acotados, se deriva inmediatamente a Contingencia. Se conserva el folio y la evidencia de origen y se solicita aclaracion a Adquisiciones sin evaluar el umbral de $500.000."
+  },
+  {
+    "id": 4,
+    "codigo_politica": "POL-APR-04",
+    "titulo": "Canal verificable de Finanzas, confirmacion de escritura y limites de autonomia",
+    "texto": "La Jefatura de Finanzas confirma su aprobacion o rechazo exclusivamente por un canal interno verificable que acredite identidad, evidencia y fecha_respuesta. El servicio de registro debe confirmar la escritura en PostgreSQL antes de notificar exito; ante una falla de persistencia (HTTP 503), se conserva intacto el estado previo. El agente de IA nunca puede aprobar documentos sobre $500.000, modificar registros ante respuestas ambiguas ni autorizar pagos."
+  }
+]

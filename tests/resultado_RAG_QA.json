@@ -1,0 +1,57 @@
+[
+  {
+    "id": "F04-RAG",
+    "started": "2026-12-15T13:20:20.333Z",
+    "ended": "2026-12-15T13:20:30.429Z",
+    "workflowId": "CORE15RagQA0001",
+    "sourceWorkflowSha256": "263bbd2a44f0f9d8a167fb31ca5b0b7e85050e81bd40221e7900184ee2e096e6",
+    "workflowSha256": "d93101e93d02bad99002ddddfe8be9cc8a2e87c1c5fdea1e0189b4890499ea1d",
+    "executionId": null,
+    "rawSha256": "c21ec67d247e5ec0ffb4921117fcf66d5cafa8065d7f2e262a95df08bb51c98d",
+    "expected": "Aprobado",
+    "expectedDestination": null,
+    "policy": "POL-APR-02",
+    "distance": 0,
+    "ifBranch": [
+      0,
+      1
+    ],
+    "toolRuns": 1,
+    "toolResponse": [
+      {
+        "codigo": "P-101",
+        "nombre": "Ferretería Andes",
+        "estado": "vigente"
+      }
+    ],
+    "result": {
+      "estado": "Aprobado",
+      "destino_humano": null,
+      "motivo": "Estado consultado en registro de solo lectura",
+      "decision_financiera_ejecutada": false,
+      "escritura_ejecutada": false,
+      "folio": "F-802",
+      "codigo_proveedor": "P-101",
+      "monto_detectado": null,
+      "politica_recuperada": "POL-APR-02",
+      "distancia": 0,
+      "modo_qa": true,
+      "erp_observado": [
+        {
+          "codigo": "P-101",
+          "estado": "vigente"
+        }
+      ],
+      "registro_observado": {
+        "folio": "F-802",
+        "proveedor": "P-101",
+        "monto": 500001,
+        "estado": "Aprobado",
+        "fecha_aviso": "2026-12-15T13:01:16.627569+00:00"
+      }
+    },
+    "registerBefore": "124d42d9a51069a8d3abd5dd3e88545a",
+    "registerAfter": "124d42d9a51069a8d3abd5dd3e88545a",
+    "verdict": "PASS"
+  }
+]

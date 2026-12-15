@@ -1,0 +1,32 @@
+# Distribuidora Calbuco SpA | CORE 15.3
+Candidato tÃ©cnico acadÃ©mico: seguimiento de aprobaciones pendientes. Empresa y transacciones sintÃ©ticas.
+## Alcance y arquitectura
+```mermaid
+flowchart TD
+  A[Aviso autenticado] --> V[Validar entrada]
+  V --> E[Consultar ERP de laboratorio]
+  E --> P[(PostgreSQL: documentos y eventos)]
+  V --> C[Contingencia]
+  E --> C
+  F[DecisiÃ³n humana autenticada] --> P
+  Q[Consulta del agente R1] --> R[Recuperar polÃ­tica RAG]
+  R --> P
+  R --> H[RevisiÃ³n humana]
+```
+El agente histÃ³rico es de lectura: no aprueba ni paga. El alta registra la solicitud; montos mayores a CLP 500.000 requieren decisiÃ³n humana. Folio + proveedor es Ãºnico. La ruta de Finanzas tiene una credencial separada.
+## Archivos
+- workflows/alta.json y decision.json: candidatos transaccionales probados en n8n 2.44.6.
+- workflows/agente_R1_historico.json: referencia congelada del Avance 2; usa servicios de laboratorio, requiere adaptar las credenciales y el registro.
+- workflows/agente_RAG_QA.json: candidato R1 integrado de solo lectura, validado en ejecuciÃ³n manual con Gemini simulado; requiere configuraciÃ³n de credenciales y servicios QA.
+- sql/: esquema transaccional y esquema pgvector.
+- tests/qa_sql.sql: pruebas SQL con rollback.
+- knowledge/: cuatro polÃ­ticas sintÃ©ticas y generador de embeddings.
+## InstalaciÃ³n
+Requiere Docker, n8n 2.44.6, PostgreSQL 17 y un servicio ERP de laboratorio compatible. Para R1 se requiere pgvector y el simulador Gemini adaptado o una integraciÃ³n de IA configurada. No se incluyen imÃ¡genes privadas ni claves. Copiar .env.example a .env y generar secretos propios; configurar las credenciales n8n segÃºn los nombres de los workflows. Aplicar sql/schema.sql en una base vacÃ­a de QA. Importar los workflows transaccionales, asignar credenciales de ERP/Postgres y claves Header Auth independientes, y activar. No ejecutar sobre una base real.
+Prueba SQL, desde el directorio raÃ­z, contra base desechable:
+```sh
+psql -v ON_ERROR_STOP=1 -f sql/schema.sql
+psql -v ON_ERROR_STOP=1 -f tests/qa_sql.sql
+```
+## Evidencia y lÃ­mites
+Corte 15/12/2026: 9 pruebas HTTP internas satisfactorias (incluidas 3 de autenticaciÃ³n), 10 casos SQL y 9 unitarias JavaScript. La prueba F04-RAG integrada pasÃ³ en modo QA con simulador Gemini: consultÃ³ F-802 Aprobado en el registro transaccional sin escritura, con POL-APR-02 y distancia 0. Evidencia en tests/resultado_RAG_QA.json. La publicaciÃ³n HTTPS y el fallo ERP integrado siguen pendientes. No se afirma despliegue pÃºblico ni conformidad final de seguridad. El ERP de laboratorio y la IA simulada no son servicios productivos.

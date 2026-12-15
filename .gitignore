@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.dpapi
+*.log
+*.jsonl
+*creds*.json
+*.sqlite*
+node_modules/
+raw-*

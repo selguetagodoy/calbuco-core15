@@ -1,0 +1,309 @@
+{
+    "name":  "CORE15 candidato - Alta Caso B",
+    "nodes":  [
+                  {
+                      "name":  "Alta autenticada",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "calbuco-final-alta",
+                                         "authentication":  "headerAuth",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "3ecea6aa-4a59-5014-b088-94024baf5b99",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "name":  "CORE15 ingreso header",
+                                                                 "id":  "CORE15CredAlta01"
+                                                             }
+                                      },
+                      "webhookId":  "41c5c4f4-b9fd-548b-9bc9-72eefb41fdad"
+                  },
+                  {
+                      "name":  "Validar entrada",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       220,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "function normalizar(body, correlacion) {\n const b=body \u0026\u0026 typeof body===\u0027object\u0027 \u0026\u0026 !Array.isArray(body)?body:{};\n const folio=typeof b.folio===\u0027string\u0027?b.folio.trim().toUpperCase():null;\n const proveedor=typeof b.proveedor===\u0027string\u0027?b.proveedor.trim().toUpperCase():null;\n const monto=b.monto;\n const valido=/^F-\\d+$/.test(folio||\u0027\u0027)\u0026\u0026/^P-\\d{3}$/.test(proveedor||\u0027\u0027)\u0026\u0026Number.isSafeInteger(monto)\u0026\u0026monto\u003e=0;\n return {folio,proveedor,monto:Number.isSafeInteger(monto)\u0026\u0026monto\u003e=0?monto:null,correlacion,valido,erp:null};\n}\nfunction verificarERP(input, response) {\n const rows=Array.isArray(response)?response:[response];\n return {...input,erp:rows.length===1\u0026\u0026rows[0]?.codigo===input.proveedor\u0026\u0026rows[0]?.estado===\u0027vigente\u0027?\u0027vigente\u0027:null};\n}\n\nreturn [{json:normalizar($json.body,String($execution.id))}];"
+                                     },
+                      "id":  "78130087-34f9-5d7e-877e-05cb9a4292c4"
+                  },
+                  {
+                      "name":  "Entrada valida?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       440,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict"
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "valid",
+                                                                                   "leftValue":  "={{ $json.valido }}",
+                                                                                   "rightValue":  true,
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "2c777c95-8024-5c31-ae2e-d372fe8c9bf1"
+                  },
+                  {
+                      "name":  "Consultar ERP",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       660,
+                                       -120
+                                   ],
+                      "parameters":  {
+                                         "method":  "GET",
+                                         "url":  "={{ \u0027http://calbuco-api-lab:8080/api/v1/proveedores/\u0027 + $json.proveedor }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "options":  {
+                                                         "timeout":  5000
+                                                     }
+                                     },
+                      "id":  "d8007df4-57b7-5be3-a420-6b39749e5642",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "name":  "CORE15 ERP laboratorio",
+                                                                 "id":  "CORE15CredERP001"
+                                                             }
+                                      },
+                      "retryOnFail":  true,
+                      "maxTries":  2,
+                      "waitBetweenTries":  1000,
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "name":  "Validar respuesta ERP",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       880,
+                                       -120
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "function normalizar(body, correlacion) {\n const b=body \u0026\u0026 typeof body===\u0027object\u0027 \u0026\u0026 !Array.isArray(body)?body:{};\n const folio=typeof b.folio===\u0027string\u0027?b.folio.trim().toUpperCase():null;\n const proveedor=typeof b.proveedor===\u0027string\u0027?b.proveedor.trim().toUpperCase():null;\n const monto=b.monto;\n const valido=/^F-\\d+$/.test(folio||\u0027\u0027)\u0026\u0026/^P-\\d{3}$/.test(proveedor||\u0027\u0027)\u0026\u0026Number.isSafeInteger(monto)\u0026\u0026monto\u003e=0;\n return {folio,proveedor,monto:Number.isSafeInteger(monto)\u0026\u0026monto\u003e=0?monto:null,correlacion,valido,erp:null};\n}\nfunction verificarERP(input, response) {\n const rows=Array.isArray(response)?response:[response];\n return {...input,erp:rows.length===1\u0026\u0026rows[0]?.codigo===input.proveedor\u0026\u0026rows[0]?.estado===\u0027vigente\u0027?\u0027vigente\u0027:null};\n}\n\nreturn [{json:verificarERP($(\u0027Validar entrada\u0027).first().json,$json)}];"
+                                     },
+                      "id":  "e211368e-b117-5c9f-a3d4-1b60d1930ceb"
+                  },
+                  {
+                      "name":  "ERP no disponible",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       880,
+                                       100
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "return [{json:{...$(\u0027Validar entrada\u0027).first().json,erp:null}}];"
+                                     },
+                      "id":  "8746f505-ea2d-525a-94f3-be7e981a95f3"
+                  },
+                  {
+                      "name":  "Persistir alta y auditoria",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.5,
+                      "position":  [
+                                       1100,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "SELECT casob.registrar_aviso($1::jsonb) AS resultado;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [JSON.stringify($json)] }}"
+                                                     }
+                                     },
+                      "id":  "249df311-a139-51b6-9ac3-d81a75d8c106",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "name":  "CORE15 transacciones laboratorio",
+                                                           "id":  "CORE15CredPG0001"
+                                                       }
+                                      },
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "name":  "Contingencia persistencia",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1320,
+                                       180
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "return [{json:{resultado:{http:503,estado:\u0027Contingencia\u0027,motivo:\u0027PERSISTENCIA_NO_DISPONIBLE\u0027,correlacion:String($execution.id),decision_financiera_ejecutada:false}}}];"
+                                     },
+                      "id":  "e4f0e1e0-bdb8-521d-a846-bc5580a0552e"
+                  },
+                  {
+                      "name":  "Responder alta",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.4,
+                      "position":  [
+                                       1540,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ $json.resultado }}",
+                                         "options":  {
+                                                         "responseCode":  "={{ $json.resultado.http }}"
+                                                     }
+                                     },
+                      "id":  "85e31ce3-493f-5c53-9c85-96027680663b"
+                  }
+              ],
+    "connections":  {
+                        "Alta autenticada":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Validar entrada",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Validar entrada":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Entrada valida?",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Entrada valida?":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Consultar ERP",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ],
+                                                             [
+                                                                 {
+                                                                     "node":  "Persistir alta y auditoria",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Consultar ERP":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Validar respuesta ERP",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ],
+                                                           [
+                                                               {
+                                                                   "node":  "ERP no disponible",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "Validar respuesta ERP":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Persistir alta y auditoria",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "ERP no disponible":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Persistir alta y auditoria",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Persistir alta y auditoria":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Responder alta",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ],
+                                                                        [
+                                                                            {
+                                                                                "node":  "Contingencia persistencia",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Contingencia persistencia":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Responder alta",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "saveDataErrorExecution":  "all",
+                     "saveDataSuccessExecution":  "all"
+                 },
+    "tags":  [
+
+             ],
+    "id":  "CORE15AltaQA0001"
+}
