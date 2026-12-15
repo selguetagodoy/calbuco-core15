@@ -310,6 +310,46 @@
               }
             }
           ]
+        },
+        {
+          "name": "E03 - Decisión contradictoria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{finance_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_alta}}\",\n  \"proveedor\": \"P-101\",\n  \"decision\": \"Rechazado\",\n  \"evidencia\": \"acta-sintetica-conflicto-postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{internal_base_url}}/webhook/calbuco-final-decision"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "const j=pm.response.json();",
+                  "pm.test('Conflicto sin segunda decisión',()=>{pm.expect(j.motivo).to.eql('ESTADO_NO_PENDIENTE_O_CONFLICTO');pm.expect(j.decision_financiera_ejecutada).to.eql(false);});"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

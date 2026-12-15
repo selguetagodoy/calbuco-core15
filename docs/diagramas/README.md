@@ -2,7 +2,7 @@
 
 - AS-IS: asis.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones y Finanzas) y asis.svg (vista). Basado en el informe de avances: planilla, aviso si supera el umbral, búsqueda de respuesta y actualización del seguimiento.
 - TO-BE: tobe.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones, sistemas y Finanzas) y tobe.svg (vista). El camino nuevo pendiente deriva a decisión humana por webhook separado. Duplicado idéntico devuelve estado; no abre otro pendiente. El camino de ERP no disponible es parte del diseño de contingencia; E02 por webhook aún no acreditado.
-- arquitectura.mmd: tres rutas, límites de exposición y componentes reales de QA. HTTPS permanece pendiente. RAG manual simulado, solo consulta.
+- arquitectura.mmd: tres rutas, límites de exposición y componentes reales QA. HTTPS temporal validado el 15/12/2026; revalidar el día de defensa. RAG manual simulado, solo consulta.
 - modelo_relacional.mmd: entidades, claves y relaciones lógicas (no FK inexistentes).
 - ../diccionario_datos.md: detalle de campos y restricciones.
 
@@ -38,7 +38,7 @@ flowchart LR
   E -. consulta de solo lectura .-> AI
   R --> AI
   AI --> S["Estado observado / derivación"]
-  X["HTTPS público: pendiente"] -. aprovisionamiento pendiente .-> G
+  X["HTTPS público: temporal validado"] -. túnel temporal .-> G
 ```
 
 ## Modelo relacional
