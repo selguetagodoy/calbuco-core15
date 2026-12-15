@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "Calbuco CORE15.3 | Aceptación QA",
+    "description": "Colección reproducible. Solo laboratorio autorizado y folios sintéticos F-8xx nuevos. Ingreso por HTTPS; decisión exclusivamente desde cliente dentro de la red QA. E02 requiere autorización y mecanismo de fallo aprobado, no se ejecuta automáticamente. No contiene secretos. El RAG es CLI manual y su evidencia está en el repositorio.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://speaks-beyond-playback-peripheral.trycloudflare.com"
+    },
+    {
+      "key": "internal_base_url",
+      "value": "http://n8n:5678"
+    },
+    {
+      "key": "ingress_key",
+      "value": ""
+    },
+    {
+      "key": "finance_key",
+      "value": ""
+    },
+    {
+      "key": "folio_alta",
+      "value": "F-821"
+    },
+    {
+      "key": "folio_limite",
+      "value": "F-822"
+    },
+    {
+      "key": "folio_error",
+      "value": "F-823"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - HTTPS ingreso y seguridad",
+      "item": [
+        {
+          "name": "Salud pública",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S01 - Sin credencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_alta}}\",\n  \"proveedor\": \"P-101\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/webhook/calbuco-final-alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F01 - Alta pendiente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingress_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_alta}}\",\n  \"proveedor\": \"P-101\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/webhook/calbuco-final-alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('Pendiente sin aprobación',()=>{pm.expect(j.estado).to.eql('Pendiente');pm.expect(j.decision_financiera_ejecutada).to.eql(false);pm.expect(j.nuevo).to.eql(true);});",
+                  "pm.collectionVariables.set('fecha_original',j.fecha_aviso);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F02 - Umbral inclusivo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingress_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_limite}}\",\n  \"proveedor\": \"P-101\",\n  \"monto\": 500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/webhook/calbuco-final-alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test('Trámite habitual',()=>pm.expect(pm.response.json().estado).to.eql('Tramite habitual'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F03 - Duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingress_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_alta}}\",\n  \"proveedor\": \"P-101\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/webhook/calbuco-final-alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('Conserva registro y fecha',()=>{pm.expect(j.nuevo).to.eql(false);pm.expect(j.fecha_aviso).to.eql(pm.collectionVariables.get('fecha_original'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Finanzas no publicada",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/webhook/calbuco-final-decision"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Solo red QA interna (no ejecutar desde Internet)",
+      "description": "Requiere acceso autorizado a red interna. No publicar Finanzas ni n8n. E01 no se envía por gateway público porque éste también valida el cuerpo.",
+      "item": [
+        {
+          "name": "E01 - Monto ilegible",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingress_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_error}}\",\n  \"proveedor\": \"P-101\",\n  \"monto\": \"ilegible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{internal_base_url}}/webhook/calbuco-final-alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test('Contingencia',()=>pm.expect(pm.response.json().estado).to.eql('Contingencia'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F05 - Decisión humana",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{finance_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_alta}}\",\n  \"proveedor\": \"P-101\",\n  \"decision\": \"Aprobado\",\n  \"evidencia\": \"acta-sintetica-postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{internal_base_url}}/webhook/calbuco-final-decision"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Decisión registrada',()=>pm.expect(pm.response.json().estado).to.eql('Aprobado'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
