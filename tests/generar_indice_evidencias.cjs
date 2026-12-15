@@ -31,14 +31,26 @@ if(fs.existsSync(path.join(__dirname,realN8n))){
  for(const r of a.results)add('Gemini real n8n',r.id,r.result?.expected,r.result?.estado,r.verdict,realN8n,'politica='+r.result?.policy+'; base intacta='+String(r.register_before===r.register_after));
  for(const [i,r] of a.previous_attempts.entries())add('Gemini real n8n','R01-intento-'+(i+1),'Generacion real',r.last_node+' / '+r.execution_status,a.results.some(x=>x.id==='R01'&&x.verdict==='PASS')?'FALLO_SUPERADO':'FAIL',realN8n,r.error_message||'Fallo inicial de generacion');
 }
+const rehearsal='resultado_ensayo_http_QA.json';
+if(fs.existsSync(path.join(__dirname,rehearsal))){
+ const r=read(rehearsal);for(const x of r.cases)add('Ensayo HTTP',x.id,x.expected,x.actual,x.pass?'PASS':'FAIL',rehearsal,'duracion_ms='+x.duration_ms+'; '+x.scope+'; '+(x.result?.estado??''));
+}
+const newman='resultado_newman_QA.json';
+if(fs.existsSync(path.join(__dirname,newman))){
+ const r=read(newman);for(const x of r.cases)add('Postman Newman',x.id,x.expected,x.actual,x.pass?'PASS':'FAIL',newman,x.name+'; '+x.assertions.filter(a=>a.passed).length+'/'+x.assertions.length+' aserciones; '+x.duration_ms+' ms');
+}
+const ragRehearsal='resultado_ensayo_rag_real_QA.json';
+if(fs.existsSync(path.join(__dirname,ragRehearsal))){
+ const r=read(ragRehearsal);for(const x of r.results)add('Ensayo RAG real',x.id,x.result?.expected,x.result?.estado,x.verdict,ragRehearsal,'registro intacto='+String(x.register_before===x.register_after)+'; modelo real y pgvector');
+}
 const sources=[...new Set(rows.map(r=>r.source))].sort();
 const manifest=sources.map(p=>({path:p,sha256:crypto.createHash('sha256').update(canonical(p)).digest('hex')}));
 const pending=[
  {id:'E02-HTTP',status:'PENDIENTE',detail:'No confundir SQL 503 aislado con fallo ERP por webhook.'},
  {id:'RAG-COBERTURA',status:'PENDIENTE',detail:'Integracion real manual 3/3 QA verificada; ampliar corpus, consultas y operacionalizacion fuera de laboratorio.'},
- {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo cronometrado y revalidar tunel temporal.'},
+ {id:'DEMO-21-12',status:'PENDIENTE',detail:'Ensayo tecnico HTTP, Newman y RAG real verificados; ensayo oral cronometrado y revalidar tunel temporal el dia de defensa.'},
  {id:'VISUAL',status:'PENDIENTE',detail:'Revision visual completa de diagramas y presentacion.'},
- {id:'POSTMAN',status:'PENDIENTE',detail:'Coleccion de nueve solicitudes; ejecucion directa no verificada.'}
+ {id:'POSTMAN',status:'CERRADO',detail:'Newman 6.2.1: nueve solicitudes, 15 aserciones y lectura posterior de documentos/eventos PASS.'}
 ];
 const summary={generated_utc:new Date().toISOString(),rubric_minimum:{required:7,internal_evidence:7,scope:'5 funcionales y 2 errores; F04 por CLI con simulador'},observations:rows.length,counts:rows.reduce((a,r)=>(a[r.verdict]=(a[r.verdict]||0)+1,a),{}),note:'Observaciones de ejecuciones y suites distintas; existen casos repetidos, no sumar como casos rubricados unicos. Las pruebas de seguridad no equivalen a acierto semantico.',manifest,rows,pending};
 fs.writeFileSync(path.join(__dirname,'indice_evidencias.json'),JSON.stringify(summary,null,2)+'\n');

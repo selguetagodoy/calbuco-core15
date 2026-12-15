@@ -1,0 +1,164 @@
+{
+    "project":  "calbuco-core15-fullqa-r2-1512",
+    "started":  "2026-12-15T14:16:47.5139708Z",
+    "checked_utc":  "2026-12-15T14:16:52.0181208Z",
+    "url":  "https://speaks-beyond-playback-peripheral.trycloudflare.com",
+    "cases":  [
+                  {
+                      "id":  "S-health",
+                      "scope":  "HTTPS public",
+                      "expected":  200,
+                      "actual":  200,
+                      "pass":  true,
+                      "duration_ms":  492,
+                      "result":  {
+                                     "service":  "Calbuco CORE15 demo",
+                                     "scope":  "ingreso sintetico",
+                                     "status":  "ok"
+                                 }
+                  },
+                  {
+                      "id":  "S-no-auth",
+                      "scope":  "HTTPS public",
+                      "expected":  403,
+                      "actual":  403,
+                      "pass":  true,
+                      "duration_ms":  311,
+                      "result":  {
+                                     "error":  "Credencial requerida o invalida"
+                                 }
+                  },
+                  {
+                      "id":  "F01",
+                      "scope":  "HTTPS public",
+                      "expected":  201,
+                      "actual":  201,
+                      "pass":  true,
+                      "duration_ms":  892,
+                      "result":  {
+                                     "http":  201,
+                                     "nuevo":  true,
+                                     "estado":  "Pendiente",
+                                     "motivo":  "REGISTRADO",
+                                     "correlacion":  "11",
+                                     "fecha_aviso":  "2026-12-15T14:16:49.267038+00:00",
+                                     "requiere_finanzas":  true,
+                                     "decision_financiera_ejecutada":  false
+                                 }
+                  },
+                  {
+                      "id":  "F02",
+                      "scope":  "HTTPS public",
+                      "expected":  201,
+                      "actual":  201,
+                      "pass":  true,
+                      "duration_ms":  200,
+                      "result":  {
+                                     "http":  201,
+                                     "nuevo":  true,
+                                     "estado":  "Tramite habitual",
+                                     "motivo":  "REGISTRADO",
+                                     "correlacion":  "12",
+                                     "fecha_aviso":  "2026-12-15T14:16:49.620255+00:00",
+                                     "requiere_finanzas":  false,
+                                     "decision_financiera_ejecutada":  false
+                                 }
+                  },
+                  {
+                      "id":  "F03",
+                      "scope":  "HTTPS public",
+                      "expected":  200,
+                      "actual":  200,
+                      "pass":  true,
+                      "duration_ms":  210,
+                      "result":  {
+                                     "http":  200,
+                                     "nuevo":  false,
+                                     "estado":  "Pendiente",
+                                     "motivo":  "DUPLICADO_IDENTICO",
+                                     "correlacion":  "13",
+                                     "fecha_aviso":  "2026-12-15T14:16:49.267038+00:00",
+                                     "requiere_finanzas":  true,
+                                     "decision_financiera_ejecutada":  false
+                                 }
+                  },
+                  {
+                      "id":  "E01-gateway",
+                      "scope":  "HTTPS public",
+                      "expected":  422,
+                      "actual":  422,
+                      "pass":  true,
+                      "duration_ms":  48,
+                      "result":  {
+                                     "error":  "Solo registros sinteticos de demostracion"
+                                 }
+                  },
+                  {
+                      "id":  "S-editor",
+                      "scope":  "HTTPS public",
+                      "expected":  404,
+                      "actual":  404,
+                      "pass":  true,
+                      "duration_ms":  228,
+                      "result":  {
+                                     "error":  "Ruta no publicada"
+                                 }
+                  },
+                  {
+                      "id":  "S-finanzas",
+                      "scope":  "HTTPS public",
+                      "expected":  404,
+                      "actual":  404,
+                      "pass":  true,
+                      "duration_ms":  229,
+                      "result":  {
+                                     "error":  "Ruta no publicada"
+                                 }
+                  },
+                  {
+                      "id":  "F05",
+                      "scope":  "internal authenticated",
+                      "expected":  200,
+                      "actual":  200,
+                      "pass":  true,
+                      "duration_ms":  795,
+                      "result":  {
+                                     "http":  200,
+                                     "estado":  "Aprobado",
+                                     "motivo":  "DECISION_REGISTRADA",
+                                     "correlacion":  "14",
+                                     "fecha_decision":  "2026-12-15T14:16:51.104497+00:00",
+                                     "decision_financiera_ejecutada":  true
+                                 }
+                  },
+                  {
+                      "id":  "E03",
+                      "scope":  "internal authenticated",
+                      "expected":  409,
+                      "actual":  409,
+                      "pass":  true,
+                      "duration_ms":  822,
+                      "result":  {
+                                     "http":  409,
+                                     "estado":  "Contingencia",
+                                     "motivo":  "ESTADO_NO_PENDIENTE_O_CONFLICTO",
+                                     "correlacion":  "15",
+                                     "fecha_decision":  "2026-12-15T14:16:51.104497+00:00",
+                                     "decision_financiera_ejecutada":  false
+                                 }
+                  }
+              ],
+    "database_readback":  [
+                              "F-824|P-101|500001|Aprobado",
+                              "F-825|P-101|500000|Tramite habitual"
+                          ],
+    "event_readback":  [
+                           "11|alta|F-824|Pendiente|REGISTRADO",
+                           "12|alta|F-825|Tramite habitual|REGISTRADO",
+                           "13|alta|F-824|Pendiente|DUPLICADO_IDENTICO",
+                           "14|decision|F-824|Aprobado|DECISION_REGISTRADA",
+                           "15|decision|F-824|Contingencia|ESTADO_NO_PENDIENTE_O_CONFLICTO"
+                       ],
+    "acceptance":  "PASS",
+    "limitation":  "E01 here tested at gateway; internal E01 previously verified. RAG rehearsal separate; no ERP failure injection."
+}

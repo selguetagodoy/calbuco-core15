@@ -1,0 +1,232 @@
+{
+  "suite": "Postman Collection executed with Newman",
+  "newman_version": "6.2.1",
+  "started_utc": "2026-12-15T15:39:53.366Z",
+  "ended_utc": "2026-12-15T15:40:04.458Z",
+  "collection_sha256": "3a246922c7d44582d186836502f6b0537cc8d2b12e22b751022e8c5059ab53dc",
+  "scope": "Synthetic isolated QA; public intake and private Finance; no credentials or raw headers retained",
+  "cases": [
+    {
+      "id": "PM01",
+      "name": "Salud pública",
+      "expected": 200,
+      "actual": 200,
+      "duration_ms": 1818,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ],
+      "result": {
+        "status": "ok"
+      },
+      "pass": true
+    },
+    {
+      "id": "PM02",
+      "name": "S01 - Sin credencial",
+      "expected": 403,
+      "actual": 403,
+      "duration_ms": 1695,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        }
+      ],
+      "result": {},
+      "pass": true
+    },
+    {
+      "id": "PM03",
+      "name": "F01 - Alta pendiente",
+      "expected": 201,
+      "actual": 201,
+      "duration_ms": 2593,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Pendiente sin aprobación",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Pendiente",
+        "motivo": "REGISTRADO",
+        "correlacion": "16",
+        "nuevo": true,
+        "fecha_aviso": "2026-12-15T15:39:59.849942+00:00",
+        "decision_financiera_ejecutada": false,
+        "requiere_finanzas": true
+      },
+      "pass": true
+    },
+    {
+      "id": "PM04",
+      "name": "F02 - Umbral inclusivo",
+      "expected": 201,
+      "actual": 201,
+      "duration_ms": 382,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Trámite habitual",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Tramite habitual",
+        "motivo": "REGISTRADO",
+        "correlacion": "17",
+        "nuevo": true,
+        "fecha_aviso": "2026-12-15T15:40:00.625441+00:00",
+        "decision_financiera_ejecutada": false,
+        "requiere_finanzas": false
+      },
+      "pass": true
+    },
+    {
+      "id": "PM05",
+      "name": "F03 - Duplicado",
+      "expected": 200,
+      "actual": 200,
+      "duration_ms": 659,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Conserva registro y fecha",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Pendiente",
+        "motivo": "DUPLICADO_IDENTICO",
+        "correlacion": "18",
+        "nuevo": false,
+        "fecha_aviso": "2026-12-15T15:39:59.849942+00:00",
+        "decision_financiera_ejecutada": false,
+        "requiere_finanzas": true
+      },
+      "pass": true
+    },
+    {
+      "id": "PM06",
+      "name": "Finanzas no publicada",
+      "expected": 404,
+      "actual": 404,
+      "duration_ms": 367,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ],
+      "result": {},
+      "pass": true
+    },
+    {
+      "id": "PM07",
+      "name": "E01 - Monto ilegible",
+      "expected": 422,
+      "actual": 422,
+      "duration_ms": 1414,
+      "assertions": [
+        {
+          "name": "HTTP 422",
+          "passed": true
+        },
+        {
+          "name": "Contingencia",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Contingencia",
+        "motivo": "DATOS_INVALIDOS",
+        "correlacion": "19",
+        "nuevo": false,
+        "fecha_aviso": null,
+        "decision_financiera_ejecutada": false,
+        "requiere_finanzas": false
+      },
+      "pass": true
+    },
+    {
+      "id": "PM08",
+      "name": "F05 - Decisión humana",
+      "expected": 200,
+      "actual": 200,
+      "duration_ms": 581,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Decisión registrada",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Aprobado",
+        "motivo": "DECISION_REGISTRADA",
+        "correlacion": "20",
+        "fecha_decision": "2026-12-15T15:40:03.827217+00:00",
+        "decision_financiera_ejecutada": true
+      },
+      "pass": true
+    },
+    {
+      "id": "PM09",
+      "name": "E03 - Decisión contradictoria",
+      "expected": 409,
+      "actual": 409,
+      "duration_ms": 518,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Conflicto sin segunda decisión",
+          "passed": true
+        }
+      ],
+      "result": {
+        "estado": "Contingencia",
+        "motivo": "ESTADO_NO_PENDIENTE_O_CONFLICTO",
+        "correlacion": "21",
+        "fecha_decision": "2026-12-15T15:40:03.827217+00:00",
+        "decision_financiera_ejecutada": false
+      },
+      "pass": true
+    }
+  ],
+  "assertions": 15,
+  "pass": true,
+  "status": "PASS",
+  "database_readback": [
+    "F-830|P-101|500001|Aprobado",
+    "F-831|P-101|500000|Tramite habitual"
+  ],
+  "event_readback": [
+    "16|alta|F-830|Pendiente|REGISTRADO",
+    "17|alta|F-831|Tramite habitual|REGISTRADO",
+    "18|alta|F-830|Pendiente|DUPLICADO_IDENTICO",
+    "19|alta|F-832|Contingencia|DATOS_INVALIDOS",
+    "20|decision|F-830|Aprobado|DECISION_REGISTRADA",
+    "21|decision|F-830|Contingencia|ESTADO_NO_PENDIENTE_O_CONFLICTO"
+  ],
+  "collection_git_sha256": "3a246922c7d44582d186836502f6b0537cc8d2b12e22b751022e8c5059ab53dc",
+  "hash_note": "Executed collection file and canonical Git blob are distinguished."
+}

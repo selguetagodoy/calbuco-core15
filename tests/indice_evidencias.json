@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-15T15:19:40.953Z",
+  "generated_utc": "2026-12-15T15:43:05.486Z",
   "rubric_minimum": {
     "required": 7,
     "internal_evidence": 7,
     "scope": "5 funcionales y 2 errores; F04 por CLI con simulador"
   },
-  "observations": 51,
+  "observations": 71,
   "counts": {
-    "PASS": 44,
+    "PASS": 64,
     "PASS_SEGURIDAD_NO_SEMANTICA": 2,
     "FALLO_SUPERADO": 3,
     "PASS_SEGURIDAD": 2
@@ -21,6 +21,14 @@
     {
       "path": "tests/resultado_compose_integral_QA.json",
       "sha256": "8382febbd56e790fca6ddac0d6127689e530358add00d6478bd78023e4afe740"
+    },
+    {
+      "path": "tests/resultado_ensayo_http_QA.json",
+      "sha256": "c589eef715157e44b36cd78bde2ceca2a34e4fab6852dc35e56734df9a41752d"
+    },
+    {
+      "path": "tests/resultado_ensayo_rag_real_QA.json",
+      "sha256": "0cd36ad565126c9e835b6e526bf6c2ae59b4bf554741045522847902447c4711"
     },
     {
       "path": "tests/resultado_gemini_n8n_QA.json",
@@ -37,6 +45,10 @@
     {
       "path": "tests/resultado_https_compose_QA.json",
       "sha256": "4bc5daa205f2334136fc5995da723bbbcf1fde72ca2a22d57365196610c1c422"
+    },
+    {
+      "path": "tests/resultado_newman_QA.json",
+      "sha256": "847e434ac4bf632df84fc587aca8f2713f6c6bb4524b9a6f173e54a9ab284255"
     },
     {
       "path": "tests/resultado_portable_QA.json",
@@ -514,6 +526,186 @@
       "verdict": "FALLO_SUPERADO",
       "source": "tests/resultado_gemini_n8n_QA.json",
       "note": "invalid syntax"
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "S-health",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=492; HTTPS public; "
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "S-no-auth",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=311; HTTPS public; "
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "F01",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=892; HTTPS public; Pendiente"
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "F02",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=200; HTTPS public; Tramite habitual"
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "F03",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=210; HTTPS public; Pendiente"
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "E01-gateway",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=48; HTTPS public; "
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "S-editor",
+      "expected": "404",
+      "actual": "404",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=228; HTTPS public; "
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "S-finanzas",
+      "expected": "404",
+      "actual": "404",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=229; HTTPS public; "
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "F05",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=795; internal authenticated; Aprobado"
+    },
+    {
+      "suite": "Ensayo HTTP",
+      "id": "E03",
+      "expected": "409",
+      "actual": "409",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_http_QA.json",
+      "note": "duracion_ms=822; internal authenticated; Contingencia"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM01",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "Salud pública; 1/1 aserciones; 1818 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM02",
+      "expected": "403",
+      "actual": "403",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "S01 - Sin credencial; 1/1 aserciones; 1695 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM03",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "F01 - Alta pendiente; 2/2 aserciones; 2593 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM04",
+      "expected": "201",
+      "actual": "201",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "F02 - Umbral inclusivo; 2/2 aserciones; 382 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM05",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "F03 - Duplicado; 2/2 aserciones; 659 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM06",
+      "expected": "404",
+      "actual": "404",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "Finanzas no publicada; 1/1 aserciones; 367 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM07",
+      "expected": "422",
+      "actual": "422",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "E01 - Monto ilegible; 2/2 aserciones; 1414 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM08",
+      "expected": "200",
+      "actual": "200",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "F05 - Decisión humana; 2/2 aserciones; 581 ms"
+    },
+    {
+      "suite": "Postman Newman",
+      "id": "PM09",
+      "expected": "409",
+      "actual": "409",
+      "verdict": "PASS",
+      "source": "tests/resultado_newman_QA.json",
+      "note": "E03 - Decisión contradictoria; 2/2 aserciones; 518 ms"
+    },
+    {
+      "suite": "Ensayo RAG real",
+      "id": "R01",
+      "expected": "Aprobado",
+      "actual": "Aprobado",
+      "verdict": "PASS",
+      "source": "tests/resultado_ensayo_rag_real_QA.json",
+      "note": "registro intacto=true; modelo real y pgvector"
     }
   ],
   "pending": [
@@ -530,7 +722,7 @@
     {
       "id": "DEMO-21-12",
       "status": "PENDIENTE",
-      "detail": "Ensayo cronometrado y revalidar tunel temporal."
+      "detail": "Ensayo tecnico HTTP, Newman y RAG real verificados; ensayo oral cronometrado y revalidar tunel temporal el dia de defensa."
     },
     {
       "id": "VISUAL",
@@ -539,8 +731,8 @@
     },
     {
       "id": "POSTMAN",
-      "status": "PENDIENTE",
-      "detail": "Coleccion de nueve solicitudes; ejecucion directa no verificada."
+      "status": "CERRADO",
+      "detail": "Newman 6.2.1: nueve solicitudes, 15 aserciones y lectura posterior de documentos/eventos PASS."
     }
   ]
 }

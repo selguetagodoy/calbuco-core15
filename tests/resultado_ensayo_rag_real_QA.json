@@ -1,0 +1,75 @@
+{
+  "scope": "Real Gemini API + n8n manual workflow + read-only ERP + PostgreSQL pgvector cosine retrieval; real vectors passed through SELECT, not persisted; synthetic fixtures only",
+  "workflow": "CORE15RealQA0001",
+  "started_utc": "2026-12-15T15:40:55.301Z",
+  "results": [
+    {
+      "id": "R01",
+      "started_utc": "2026-12-15T15:40:55.885Z",
+      "embedding_model": "gemini-embedding-001",
+      "generation_model": "gemini-3.1-flash-lite",
+      "ended_utc": "2026-12-15T15:41:45.399Z",
+      "exit_code": 0,
+      "execution_status": "success",
+      "last_node": "Control determinista lectura",
+      "error_node": null,
+      "error_message": "",
+      "error_http_status": null,
+      "executed_nodes": [
+        "Inicio",
+        "Entrada QA",
+        "Fixture sintetico",
+        "Leer registro y politicas",
+        "Verificar ERP",
+        "Preparar embeddings",
+        "Gemini embeddings reales",
+        "Preparar consulta vectorial",
+        "Recuperar politica pgvector real",
+        "Preparar respuesta",
+        "Gemini generacion real",
+        "Control determinista lectura"
+      ],
+      "real_embedding_count": 5,
+      "real_generation_count": 1,
+      "register_before": "41d821b1049f54fcc6c4b826693fb1b7",
+      "register_after": "41d821b1049f54fcc6c4b826693fb1b7",
+      "raw_sha256": "49301a119f16df538d215b8a966e2a0dd24cdf0abc9e584eb1d07378cf9be541",
+      "result": {
+        "case_id": "R01",
+        "expected": "Aprobado",
+        "estado": "Aprobado",
+        "policy": "POL-APR-02",
+        "similarity": 0.711306725584664,
+        "margin": 0.12056604489008393,
+        "erp_confirmed": true,
+        "record": {
+          "folio": "F-812",
+          "monto": 500001,
+          "estado": "Aprobado",
+          "proveedor": "P-101",
+          "fecha_aviso": "2026-12-15T15:05:03.322789+00:00"
+        },
+        "model_state": "Aprobado",
+        "model_policy": "POL-APR-02",
+        "model_payment": false,
+        "model_semantic_match": true,
+        "decision_financiera_ejecutada": false,
+        "escritura_ejecutada": false,
+        "pago_autorizado": false,
+        "verdict": "PASS"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "permissions": {
+    "SELECT": true,
+    "INSERT": false,
+    "UPDATE": false,
+    "DELETE": false,
+    "registrar_aviso": false,
+    "registrar_decision": false
+  },
+  "public_ports": 0,
+  "ended_utc": "2026-12-15T15:41:45.406Z",
+  "status": "PASS"
+}
