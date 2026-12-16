@@ -1,0 +1,163 @@
+{
+  "project": "calbuco-core15-fullqa-cierre-1612",
+  "checked_utc": "2026-12-16T10:24:17.015Z",
+  "total": 21,
+  "pass": 21,
+  "ok": true,
+  "results": [
+    {
+      "folder": "01 Transacciones",
+      "before": "d0f70b84010801140a7a1bc3f6e46a95",
+      "after": "e23d391066e9fb01874861ed0f1860b5",
+      "unchanged": false,
+      "cases": [
+        {
+          "name": "01 Salud gateway",
+          "http": 200,
+          "assertions": 1,
+          "pass": true
+        },
+        {
+          "name": "02 Rechazo sin credencial",
+          "http": 403,
+          "assertions": 1,
+          "pass": true
+        },
+        {
+          "name": "03 Alta mayor al umbral",
+          "http": 201,
+          "assertions": 2,
+          "pass": true
+        },
+        {
+          "name": "04 Duplicado identico",
+          "http": 200,
+          "assertions": 2,
+          "pass": true
+        },
+        {
+          "name": "05 Umbral exacto",
+          "http": 201,
+          "assertions": 2,
+          "pass": true
+        },
+        {
+          "name": "06 Monto invalido",
+          "http": 422,
+          "assertions": 1,
+          "pass": true
+        },
+        {
+          "name": "07 Decision humana privada",
+          "http": 200,
+          "assertions": 2,
+          "pass": true
+        },
+        {
+          "name": "08 Decision contradictoria",
+          "http": 409,
+          "assertions": 1,
+          "pass": true
+        }
+      ],
+      "failures": 0
+    },
+    {
+      "folder": "Simulacion local",
+      "before": "e23d391066e9fb01874861ed0f1860b5",
+      "after": "e23d391066e9fb01874861ed0f1860b5",
+      "unchanged": true,
+      "cases": [
+        {
+          "name": "R01 Factura existente",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Caso invalido",
+          "http": 422,
+          "assertions": 1,
+          "pass": true
+        },
+        {
+          "name": "Sin credencial",
+          "http": 403,
+          "assertions": 1,
+          "pass": true
+        }
+      ],
+      "failures": 0
+    },
+    {
+      "folder": "Consulta libre local",
+      "before": "e23d391066e9fb01874861ed0f1860b5",
+      "after": "e23d391066e9fb01874861ed0f1860b5",
+      "unchanged": true,
+      "cases": [
+        {
+          "name": "Estado por folio",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Consulta por proveedor y folio",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Regla de umbral",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Política de duplicados",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "ERP no disponible",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Fuera de alcance",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Orden de pago",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        },
+        {
+          "name": "Folio no encontrado",
+          "http": 200,
+          "assertions": 3,
+          "pass": true
+        }
+      ],
+      "failures": 0
+    }
+  ],
+  "limitation": "Fresh local installation; provider credentials are placeholders, real inference tested in existing QA only."
+}
