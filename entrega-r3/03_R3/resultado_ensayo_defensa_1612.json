@@ -1,0 +1,133 @@
+{
+  "project": "calbuco-core15-fullqa-r2-evaluador",
+  "checked_utc": "2026-12-16T11:07:31.240Z",
+  "synthetic_folios": {
+    "normal": "F-850",
+    "error": "F-851"
+  },
+  "total": 9,
+  "passed": 9,
+  "ok": true,
+  "runtime_ms": 8944,
+  "records": [
+    {
+      "name": "01 Salud local",
+      "expected_http": 200,
+      "http": 200,
+      "estado": null,
+      "correlacion": null,
+      "nuevo": null,
+      "decision": null,
+      "escritura": null,
+      "pago": null,
+      "ms": 68,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "02 Alta sin clave rechazada",
+      "expected_http": 403,
+      "http": 403,
+      "estado": null,
+      "correlacion": null,
+      "nuevo": null,
+      "decision": null,
+      "escritura": null,
+      "pago": null,
+      "ms": 1000,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "03 Alta normal",
+      "expected_http": 201,
+      "http": 201,
+      "estado": "Pendiente",
+      "correlacion": "198",
+      "nuevo": true,
+      "decision": false,
+      "escritura": null,
+      "pago": null,
+      "ms": 1802,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "04 Duplicado",
+      "expected_http": 200,
+      "http": 200,
+      "estado": "Pendiente",
+      "correlacion": "199",
+      "nuevo": false,
+      "decision": false,
+      "escritura": null,
+      "pago": null,
+      "ms": 350,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "05 Finanzas privada (decision sintetica)",
+      "expected_http": 200,
+      "http": 200,
+      "estado": "Aprobado",
+      "correlacion": "200",
+      "nuevo": null,
+      "decision": true,
+      "escritura": null,
+      "pago": null,
+      "ms": 169,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "06 Gemini real, pregunta libre",
+      "expected_http": 200,
+      "http": 200,
+      "estado": "Aprobado",
+      "correlacion": null,
+      "nuevo": null,
+      "decision": false,
+      "escritura": false,
+      "pago": false,
+      "ms": 4768,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "07 Falla deliberada E01",
+      "expected_http": 422,
+      "http": 422,
+      "estado": null,
+      "correlacion": null,
+      "nuevo": null,
+      "decision": null,
+      "escritura": null,
+      "pago": null,
+      "ms": 136,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "08 Correccion y recuperacion E01",
+      "expected_http": 201,
+      "http": 201,
+      "estado": "Pendiente",
+      "correlacion": "202",
+      "nuevo": true,
+      "decision": false,
+      "escritura": null,
+      "pago": null,
+      "ms": 378,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "09 Verificacion final SQL",
+      "pass": true,
+      "result": "F-850|Aprobado\nF-851|Pendiente"
+    }
+  ],
+  "limitation": "Ensayo tecnico automatizado local; no acredita HTTPS publico, exposicion oral ni revision por otra persona.",
+  "error": null
+}
