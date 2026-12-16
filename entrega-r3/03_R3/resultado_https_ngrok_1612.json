@@ -1,0 +1,91 @@
+{
+  "fecha_verificacion": "2026-12-16T12:02:59.8611017-03:00",
+  "project": "calbuco-core15-fullqa-r2-evaluador",
+  "public_url": "https://renewably-armless-symphony.ngrok-free.dev",
+  "local_target": "http://localhost:5701",
+  "ngrok_version": "3.39.15",
+  "request_inspection": false,
+  "compose": {
+    "base": "docker-compose.yml",
+    "overlay": "compose.tunel.yaml",
+    "applied": "n8n only",
+    "webhook_url": "https://renewably-armless-symphony.ngrok-free.dev/",
+    "url_publica": "https://renewably-armless-symphony.ngrok-free.dev/",
+    "readiness_http": 200
+  },
+  "newman": {
+    "runner": "Newman / Postman collection",
+    "requests": 5,
+    "assertions": 9,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_seconds": 18.3,
+    "tests": [
+      {
+        "name": "Disponibilidad HTTPS",
+        "expected": 200,
+        "observed": 200,
+        "ms": 311
+      },
+      {
+        "name": "Sin credencial",
+        "expected": 403,
+        "observed": 403,
+        "ms": 11100
+      },
+      {
+        "name": "Credencial inválida",
+        "expected": 403,
+        "observed": 403,
+        "ms": 1043
+      },
+      {
+        "name": "Alta autenticada F-852",
+        "expected": 201,
+        "observed": 201,
+        "checks": [
+          "Pendiente",
+          "nuevo=true"
+        ],
+        "ms": 4600
+      },
+      {
+        "name": "Duplicado autenticado F-852",
+        "expected": 200,
+        "observed": 200,
+        "checks": [
+          "nuevo=false",
+          "fecha_aviso conservada"
+        ],
+        "ms": 691
+      }
+    ]
+  },
+  "sql": {
+    "folio": "F-852",
+    "estado": "Pendiente",
+    "rows": 1,
+    "unauthorized_control_folio": "F-898",
+    "unauthorized_control_rows": 0
+  },
+  "perimeter": [
+    {
+      "path": "/health",
+      "http": 200
+    },
+    {
+      "path": "/home/credentials",
+      "http": 404
+    },
+    {
+      "path": "/webhook/calbuco-final-decision",
+      "http": 404
+    },
+    {
+      "path": "/webhook/calbuco-libre-gemini",
+      "http": 404
+    }
+  ],
+  "result": "PASS",
+  "limitation": "Evidencia de QA del 16/12/2026; el dominio depende del agente ngrok y Docker en ejecución. Revalidar el día de la defensa. No acredita revisión humana independiente ni presentación oral. No incluye credenciales."
+}

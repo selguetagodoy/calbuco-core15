@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "Calbuco - aceptación pública HTTPS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "https://renewably-armless-symphony.ngrok-free.dev"
+    },
+    {
+      "key": "folio_demo",
+      "value": "F-852"
+    }
+  ],
+  "item": [
+    {
+      "name": "HTTPS disponible",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "ngrok-skip-browser-warning",
+            "value": "true"
+          }
+        ],
+        "url": "{{gateway}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sin credencial",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "ngrok-skip-browser-warning",
+            "value": "true"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/webhook/calbuco-final-alta",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"folio\":\"{{folio_demo}}\",\"proveedor\":\"P-101\",\"monto\":500001}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Credencial inválida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "ngrok-skip-browser-warning",
+            "value": "true"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Core15-Key",
+            "value": "invalid-test-only"
+          }
+        ],
+        "url": "{{gateway}}/webhook/calbuco-final-alta",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"folio\":\"{{folio_demo}}\",\"proveedor\":\"P-101\",\"monto\":500001}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alta autenticada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "ngrok-skip-browser-warning",
+            "value": "true"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Core15-Key",
+            "value": "{{ingreso_key}}"
+          }
+        ],
+        "url": "{{gateway}}/webhook/calbuco-final-alta",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"folio\":\"{{folio_demo}}\",\"proveedor\":\"P-101\",\"monto\":500001}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+              "pm.test('Estado pendiente',()=>pm.expect(pm.response.json().estado).to.eql('Pendiente'));",
+              "pm.test('Alta nueva',()=>pm.expect(pm.response.json().nuevo).to.eql(true));",
+              "pm.collectionVariables.set('fecha_aviso_publica',pm.response.json().fecha_aviso);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicado autenticado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "ngrok-skip-browser-warning",
+            "value": "true"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Core15-Key",
+            "value": "{{ingreso_key}}"
+          }
+        ],
+        "url": "{{gateway}}/webhook/calbuco-final-alta",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"folio\":\"{{folio_demo}}\",\"proveedor\":\"P-101\",\"monto\":500001}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('No se crea nuevamente',()=>pm.expect(pm.response.json().nuevo).to.eql(false));",
+              "pm.test('Conserva fecha aviso',()=>pm.expect(pm.response.json().fecha_aviso).to.eql(pm.collectionVariables.get('fecha_aviso_publica')));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

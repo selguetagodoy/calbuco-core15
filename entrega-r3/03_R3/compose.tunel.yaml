@@ -1,0 +1,5 @@
+﻿services:
+  n8n:
+    environment:
+      WEBHOOK_URL: ${URL_PUBLICA:?URL_PUBLICA requerida}
+      URL_PUBLICA: ${URL_PUBLICA:?URL_PUBLICA requerida}
