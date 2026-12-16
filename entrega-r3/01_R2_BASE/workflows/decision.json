@@ -1,0 +1,161 @@
+{
+    "name":  "CORE15 candidato - Decision humana Caso B",
+    "nodes":  [
+                  {
+                      "name":  "Decision autenticada",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "calbuco-final-decision",
+                                         "authentication":  "headerAuth",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "a41502fa-1af3-5dd1-94f8-45e8e092af4c",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "name":  "CORE15 finanzas header independiente",
+                                                                 "id":  "CORE15CredFinan1"
+                                                             }
+                                      },
+                      "webhookId":  "db4fa3ed-f47f-51b1-9260-65626839f870"
+                  },
+                  {
+                      "name":  "Identidad de servicio y datos",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       220,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "const b=$json.body \u0026\u0026 typeof $json.body===\u0027object\u0027?$json.body:{};\nreturn [{json:{folio:typeof b.folio===\u0027string\u0027?b.folio.trim().toUpperCase():null,proveedor:typeof b.proveedor===\u0027string\u0027?b.proveedor.trim().toUpperCase():null,decision:typeof b.decision===\u0027string\u0027?b.decision:null,evidencia:typeof b.evidencia===\u0027string\u0027?b.evidencia.slice(0,500):null,decisor_verificado:\u0027Finanzas-laboratorio\u0027,correlacion:String($execution.id)}}];"
+                                     },
+                      "id":  "a19026bb-7ac6-587f-a555-1c364570544a"
+                  },
+                  {
+                      "name":  "Persistir decision y auditoria",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.5,
+                      "position":  [
+                                       440,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "SELECT casob.registrar_decision($1::jsonb) AS resultado;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [JSON.stringify($json)] }}"
+                                                     }
+                                     },
+                      "id":  "444cfe37-f321-5f13-ae4c-c5d8f1145600",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "name":  "CORE15 transacciones laboratorio",
+                                                           "id":  "CORE15CredPG0001"
+                                                       }
+                                      },
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "name":  "Contingencia decision",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       660,
+                                       160
+                                   ],
+                      "parameters":  {
+                                         "jsCode":  "return [{json:{resultado:{http:503,estado:\u0027Contingencia\u0027,motivo:\u0027PERSISTENCIA_NO_DISPONIBLE\u0027,correlacion:String($execution.id),decision_financiera_ejecutada:false}}}];"
+                                     },
+                      "id":  "14d37ef9-a936-5b20-a6f1-f2e7ce0022b5"
+                  },
+                  {
+                      "name":  "Responder decision",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.4,
+                      "position":  [
+                                       880,
+                                       0
+                                   ],
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ $json.resultado }}",
+                                         "options":  {
+                                                         "responseCode":  "={{ $json.resultado.http }}"
+                                                     }
+                                     },
+                      "id":  "cc6ce349-2d10-57d7-985c-607d5dcd99a0"
+                  }
+              ],
+    "connections":  {
+                        "Decision autenticada":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Identidad de servicio y datos",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Identidad de servicio y datos":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Persistir decision y auditoria",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Persistir decision y auditoria":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Responder decision",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ],
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Contingencia decision",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Contingencia decision":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Responder decision",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "saveDataErrorExecution":  "all",
+                     "saveDataSuccessExecution":  "all"
+                 },
+    "tags":  [
+
+             ],
+    "id":  "CORE15DeciQA0001"
+}

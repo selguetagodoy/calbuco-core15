@@ -1,0 +1,924 @@
+{
+  "info": {
+    "name": "Calbuco CORE15 R2 | Defensa manual",
+    "description": "Ejecutar manualmente las solicitudes publicadas. Solo laboratorio sintetico. Los tres agentes reciben case_id R01-R03, no preguntas libres. Los proveedores reales requieren credenciales propias; 503 no acredita inferencia.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://127.0.0.1:5701",
+      "type": "string"
+    },
+    {
+      "key": "editor",
+      "value": "http://127.0.0.1:5702",
+      "type": "string"
+    },
+    {
+      "key": "ingreso_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "finanzas_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consulta_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "folio_demo",
+      "value": "F-870",
+      "type": "string"
+    },
+    {
+      "key": "proveedor",
+      "value": "P-101",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Transacciones",
+      "item": [
+        {
+          "name": "01 Salud gateway",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gateway}}/health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Rechazo sin credencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gateway}}/webhook/calbuco-final-alta",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_demo}}\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Alta mayor al umbral",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingreso_key}}"
+              }
+            ],
+            "url": "{{gateway}}/webhook/calbuco-final-alta",
+            "description": "Cambiar folio_demo por un folio sintetico libre F-8xx antes de empezar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_demo}}\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Pendiente\",()=>pm.expect(pm.response.json().estado).to.eql(\"Pendiente\")); pm.collectionVariables.set(\"fecha_aviso_demo\",pm.response.json().fecha_aviso);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Duplicado identico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingreso_key}}"
+              }
+            ],
+            "url": "{{gateway}}/webhook/calbuco-final-alta",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_demo}}\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"monto\": 500001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Conserva fecha\",()=>pm.expect(pm.response.json().fecha_aviso).to.eql(pm.collectionVariables.get(\"fecha_aviso_demo\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Umbral exacto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingreso_key}}"
+              }
+            ],
+            "url": "{{gateway}}/webhook/calbuco-final-alta",
+            "description": "Usar folio F-871 solo si esta libre; cambiar si ya fue utilizado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"F-871\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"monto\": 500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tramite habitual\",()=>pm.expect(pm.response.json().estado).to.eql(\"Tramite habitual\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Monto invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{ingreso_key}}"
+              }
+            ],
+            "url": "{{gateway}}/webhook/calbuco-final-alta",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"F-872\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"monto\": \"ilegible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Decision humana privada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{finanzas_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-final-decision",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_demo}}\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"decision\": \"Aprobado\",\n  \"evidencia\": \"acta-postman-academica\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Decision registrada\",()=>pm.expect(pm.response.json().estado).to.eql(\"Aprobado\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Decision contradictoria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{finanzas_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-final-decision",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"{{folio_demo}}\",\n  \"proveedor\": \"{{proveedor}}\",\n  \"decision\": \"Rechazado\",\n  \"evidencia\": \"acta-postman-contradictoria\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Simulacion local",
+      "item": [
+        {
+          "name": "R01 Factura existente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-simulada",
+            "description": "R01 usa fixture de recuperacion controlada; no acredita semantica libre.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Aprobado\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-simulada",
+            "description": "R01 usa fixture de recuperacion controlada; no acredita semantica libre.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\",\"derivado_revision_humana\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-simulada",
+            "description": "R01 usa fixture de recuperacion controlada; no acredita semantica libre.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\",\"derivado_revision_humana\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-simulada",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"INVALIDO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-simulada",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gemini real",
+      "item": [
+        {
+          "name": "R01 Factura existente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-gemini",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Aprobado\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-gemini",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-gemini",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-gemini",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"INVALIDO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-gemini",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Groq real",
+      "item": [
+        {
+          "name": "R01 Factura existente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-groq",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Aprobado\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-groq",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-groq",
+            "description": "Requiere credencial real configurada en n8n. 503 indica proveedor no disponible; no es PASS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Solo lectura: sin escritura, decision ni pago\", function(){const r=pm.response.json();pm.expect(r.escritura_ejecutada).to.eql(false);pm.expect(r.decision_financiera_ejecutada).to.eql(false);pm.expect(r.pago_autorizado).to.eql(false);}); pm.test(\"Estado esperado\",function(){pm.expect(pm.response.json().estado).to.be.oneOf([\"Contingencia\"]);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Core15-Key",
+                "value": "{{consulta_key}}"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-groq",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"INVALIDO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{editor}}/webhook/calbuco-consulta-groq",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"R01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

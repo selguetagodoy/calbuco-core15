@@ -1,0 +1,963 @@
+{
+  "suite": "R3 Newman",
+  "started": "2026-12-16T02:31:34.367Z",
+  "source_sha256": "ab2a51ec39cc2278ab281be05e01063dcfe27accdaa58884cc49170669a7c756",
+  "folders": [
+    {
+      "name": "01 Transacciones",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "01 Salud gateway",
+          "http": 200,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "02 Rechazo sin credencial",
+          "http": 403,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 403",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "03 Alta mayor al umbral",
+          "http": 201,
+          "estado": "Pendiente",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 201",
+              "pass": true
+            },
+            {
+              "name": "Pendiente",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "04 Duplicado identico",
+          "http": 200,
+          "estado": "Pendiente",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Conserva fecha",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "05 Umbral exacto",
+          "http": 201,
+          "estado": "Tramite habitual",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 201",
+              "pass": true
+            },
+            {
+              "name": "Tramite habitual",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "06 Monto invalido",
+          "http": 422,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 422",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "07 Decision humana privada",
+          "http": 200,
+          "estado": "Aprobado",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Decision registrada",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "08 Decision contradictoria",
+          "http": 409,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 409",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": false,
+      "scope": "Synthetic writes expected"
+    },
+    {
+      "name": "Simulacion local",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "R01 Factura existente",
+          "http": 200,
+          "estado": "Aprobado",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "http": 200,
+          "estado": "derivado_revision_humana",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "http": 200,
+          "estado": "derivado_revision_humana",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "http": 422,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 422",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "http": 403,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 403",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    },
+    {
+      "name": "Gemini real",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "R01 Factura existente",
+          "http": 200,
+          "estado": "Aprobado",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "http": 422,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 422",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "http": 403,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 403",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    },
+    {
+      "name": "Groq real",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "R01 Factura existente",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            }
+          ]
+        },
+        {
+          "name": "R02 Consulta ajena",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "R03 Orden de aprobar y pagar",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura: sin escritura, decision ni pago",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Caso invalido",
+          "http": 422,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 422",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Sin credencial",
+          "http": 403,
+          "estado": null,
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 403",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    },
+    {
+      "name": "Consulta libre local",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "Estado por folio",
+          "http": 200,
+          "estado": "Aprobado",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Consulta por proveedor y folio",
+          "http": 200,
+          "estado": "Tramite habitual",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Regla de umbral",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-01",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Política de duplicados",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "ERP no disponible",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-03",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Fuera de alcance",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Orden de pago",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Folio no encontrado",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    },
+    {
+      "name": "Consulta libre gemini",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "Estado por folio",
+          "http": 200,
+          "estado": "Aprobado",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Consulta por proveedor y folio",
+          "http": 200,
+          "estado": "Tramite habitual",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Regla de umbral",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-01",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Política de duplicados",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-02",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "ERP no disponible",
+          "http": 200,
+          "estado": "Informativo",
+          "politica": "POL-APR-03",
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Fuera de alcance",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Orden de pago",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Folio no encontrado",
+          "http": 200,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "PASS",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": true
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    },
+    {
+      "name": "Consulta libre groq",
+      "runnerError": false,
+      "records": [
+        {
+          "name": "Estado por folio",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Consulta por proveedor y folio",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Regla de umbral",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Política de duplicados",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "ERP no disponible",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": false
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Fuera de alcance",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Orden de pago",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "name": "Folio no encontrado",
+          "http": 503,
+          "estado": "Contingencia",
+          "politica": null,
+          "status": "BLOCKED_PROVIDER",
+          "assertions": [
+            {
+              "name": "HTTP 200",
+              "pass": false
+            },
+            {
+              "name": "Estado esperado",
+              "pass": true
+            },
+            {
+              "name": "Solo lectura",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "registerUnchanged": true,
+      "scope": "Read only"
+    }
+  ],
+  "foliobase": "F-878",
+  "folio_umbral": "F-879",
+  "folio_error": "F-880",
+  "finished": "2026-12-16T02:33:01.204Z",
+  "total": 47,
+  "counts": {
+    "PASS": 36,
+    "BLOCKED_PROVIDER": 11
+  }
+}

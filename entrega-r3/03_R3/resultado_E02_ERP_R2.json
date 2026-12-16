@@ -1,0 +1,26 @@
+{
+  "scope": "Isolated R2 only; real ERP container stopped and restored",
+  "folio": "F-894",
+  "before": "ee090448adca9e89be372ae447ecaf1a",
+  "started": "2026-12-16T01:41:30.760Z",
+  "failure": {
+    "http": 503,
+    "estado": "Contingencia",
+    "motivo": "ERP_NO_VERIFICADO",
+    "decision": false,
+    "correlacion": "69"
+  },
+  "during": "ee090448adca9e89be372ae447ecaf1a",
+  "failurePass": true,
+  "recovery": {
+    "http": 201,
+    "estado": "Pendiente",
+    "motivo": "REGISTRADO",
+    "decision": false,
+    "correlacion": "70"
+  },
+  "recoveryPass": true,
+  "finalRecord": "F-894|Pendiente",
+  "verdict": "PASS",
+  "finished": "2026-12-16T01:41:56.052Z"
+}

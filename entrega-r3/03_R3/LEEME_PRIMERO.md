@@ -1,0 +1,15 @@
+# Calbuco CORE15.3 — Complemento R3: preguntas libres
+## Qué contiene
+Tres workflows HTTP privados, colección Postman R3 (47 solicitudes), plantilla de entorno sin secretos, instalador y resultados de ejecución. La consulta local determinista no es IA real. Gemini usa recuperación vectorial con pgvector; Groq usa recuperación SQL. Se conserva el paquete integral R2 y su complemento Postman R2; no se necesita descargar GitHub.
+## Instalación reproducible
+1. Descomprimir Calbuco_Entrega_Integral_R2.zip en una carpeta nueva y ejecutar su instalador según LEEME_PRIMERO.md (proyecto Docker aislado).
+2. Descomprimir Calbuco_Postman_R2.zip y ejecutar Instalar-Consultas-Postman.cjs según su manual. Esto crea el entorno Postman LOCAL, que nunca se comparte.
+3. Descomprimir este ZIP y ejecutar: node .\Instalar-R3.cjs "D:\ruta\R2" calbuco-core15-fullqa-evaluador-r2 (usar la ruta y proyecto reales elegidos en 1). Rechaza sobrescribir R3 ya instalado.
+4. Crear el propietario local de n8n desde el editor; seleccionar/crear credencial Header Auth para Gemini (nombre de cabecera x-goog-api-key, clave propia), asociarla a los dos nodos Gemini tanto del workflow R2 como del R3. En Groq usar Header Auth (nombre Authorization, valor Bearer seguido de clave propia) en ambos workflows. Guardar y publicar. No enviar claves a Drive ni a chats.
+5. Importar la colección R3 y el entorno LOCAL creado en 2. Elegir folios F-8xx libres para transacciones (folio_demo y folio_umbral); no reutilizar folios de ensayos. Si desea un nuevo entorno, importar la plantilla R3 y completar las variables localmente.
+## Consultas
+POST /webhook/calbuco-libre-gemini, /webhook/calbuco-libre-groq o /webhook/calbuco-libre-local, editor loopback, cabecera X-Core15-Key con la clave de consulta privada local. Body JSON: {"pregunta":"¿En qué estado está la factura F-812?"}. Se admite pregunta de 3 a 1000 caracteres. El agente resuelve un solo folio/proveedor por solicitud, retorna evidencia de registro o política, rechaza órdenes de escritura/pago y deriva consultas ambiguas. No es un asistente de propósito general. No utilizar webhook-test ni exponer editor o consulta a Internet.
+## E02 - indisponibilidad ERP
+En la instancia QA aislada, detener solo el contenedor <proyecto>-api-1, enviar una alta autenticada de folio sintético libre al webhook local /webhook/calbuco-final-alta, comprobar 503/Contingencia/ERP_NO_VERIFICADO y ninguna fila nueva. Restaurar inmediatamente el ERP con docker start <proyecto>-api-1, esperar su disponibilidad y repetir el aviso: 201/Pendiente. No hacerlo en un entorno compartido. El registro resultado_E02_ERP_R2.json contiene la evidencia real de esta ejecución.
+## Estado verificado
+R3 Newman: 47 solicitudes, 25 PASS, 22 BLOCKED_PROVIDER. Ocho consultas libres locales aprobadas, sin alteración de PostgreSQL. API reales en R2/R3 requieren asociar credenciales y repetir los 22 casos. Gemini histórico 3/3 en instancia distinta; no se extrapola a R3. El instalador portable R3 se entrega con validación estática; el flujo de publicación fue ejecutado en la instancia R2 del expositor. 
