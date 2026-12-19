@@ -1,4 +1,8 @@
 # Distribuidora Calbuco SpA | CORE 15.3
+
+> **Entrega definitiva — Grupo 6 (19/12/2026):** consulte primero la [rama de cierre R3](https://github.com/selguetagodoy/calbuco-core15/tree/entrega/cierre-docente-r3), la [carpeta oficial](https://drive.google.com/drive/folders/1LGZFonD86s3Lccau104lJAL7xnwds8jJ) y el [manual vigente](https://docs.google.com/document/d/1IZFGrfeP0dCcWIfADKXL0xC6iYvwxLmadbWNuCppO1k/edit). El contenido inferior conserva los cortes de la base histórica (15/12), no los resultados finales. La base congelada no se modifica; este cambio es solo documental. E02 fue acreditado posteriormente (503 y recuperación 201), Gemini R3 13/13, reinstalación R3 21/21 y HTTPS 16/12 5/5. Revalidar URL durante defensa; no requiere disponibilidad permanente.
+
+## Histórico técnico
 Candidato tÃ©cnico acadÃ©mico: seguimiento de aprobaciones pendientes. Empresa y transacciones sintÃ©ticas.
 ## Alcance y arquitectura
 ```mermaid
