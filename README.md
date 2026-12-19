@@ -1,4 +1,30 @@
-# Distribuidora Calbuco SpA | CORE 15.3
+# Distribuidora Calbuco SpA | CORE 15.3 — Entrega final Grupo 6
+
+**Corte documental: 19/12/2026.** Proyecto académico con datos sintéticos; no es un despliegue productivo.
+
+## Leer primero: versiones definitivas
+
+- [Carpeta oficial de entrega](https://drive.google.com/drive/folders/1LGZFonD86s3Lccau104lJAL7xnwds8jJ) y [plan maestro](https://docs.google.com/document/d/1ROxGhgVbOxUP8jjNRwtK7ZXfrOogQBKgI-EsEF2Q2vQ/edit).
+- [Manual oficial actualizado](https://docs.google.com/document/d/1IZFGrfeP0dCcWIfADKXL0xC6iYvwxLmadbWNuCppO1k/edit), [informe](https://docs.google.com/document/d/1LGYlAzyw-eFr82djATJNIEqZSZFqCjn8Nzvq_FAwtxk/edit), [registro de pruebas](https://docs.google.com/spreadsheets/d/1u4rhe7TAbZhdl8bTeifzFDMETads9k9MEt6Lg3g2BuU/edit) y [presentación](https://docs.google.com/presentation/d/16MLYIY7aq0sbmE38PoSMlsDQGY6EYId8-XKfl62aO4s/edit).
+- [Paquete R3 definitivo](https://drive.google.com/file/d/1iuylTvKJ-IukPK80RXpNmIAdVevMp7bO/view), SHA-256 `488ba94ac02dc0fc9436f71e7d58f13fb98ef7480966c9e556a952f8d2ad7cad`. Base histórica congelada: `5e2fe0fb2549676da8dc03418a9bb13d79451fc1`. El repositorio conserva el historial, no sustituye el ZIP y su manual vigente.
+- [Complemento Error Handler R2 FINAL](https://drive.google.com/file/d/140aL4UMw8X9OZAhsg2dytWklMBg2gcHX/view), SHA-256 `5c472a9d6175fe8a40e95683af639670a7ad7b2360a33133c88697fdd426158e`. Instalar después de R2, Postman y R3 según el manual; importa ocho flujos R2 actualizados, manejador y QA. El JSON de los tres flujos libres R3 no referencia el manejador: configurar y verificar aparte en Settings > Error Workflow si se desea cobertura central. No se acredita reinstalación conjunta hasta ejecutar esa comprobación.
+- Los LEEME internos del ZIP y las secciones históricas de este README documentan cortes anteriores; los resultados vigentes se detallan aquí. No sumar ejecuciones de distintas suites como casos únicos.
+
+## Evidencias verificadas y alcance
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Newman R3 15/12 | 36/47 PASS, 11 bloqueos Groq; Gemini 13/13; local 8/8 | [JSON Newman](https://drive.google.com/file/d/16WGW81tBmlMTLfLGPm5bQkK8MkvcwYq1/view) |
+| E01, E02, E03 | 422 datos, 503 sin alta durante caída ERP y 201 tras restaurar, 409 negocio | ZIP / 03_R3; registro oficial |
+| Reinstalación R3 16/12 | 21/21 (8 transacciones, 5 simulación, 8 consulta local); 79 archivos de manifiesto | [commit dbf0dfc](https://github.com/selguetagodoy/calbuco-core15/commit/dbf0dfcc9d8e3da108bcb1986b0be339644f315c) |
+| HTTPS 16/12 | Newman 5/5, 9/9 aserciones; alta 201, duplicado 200, sin clave 403; editor, decisión y consulta 404 | [commit 8f7ca2f](https://github.com/selguetagodoy/calbuco-core15/commit/8f7ca2f922c3b053c5f7ec9dfca18a36bf56944d) |
+
+El docente aclaró que la URL pública solo debe estar activa durante la presentación. El túnel histórico está fuera de línea al 19/12; habilitarlo y repetir controles durante la defensa del 21/12. No publicar el editor, los webhooks financieros ni las consultas privadas. No compartir claves. Pendiente revisión humana del manual y demostración real en vivo. QA interno 15/16; no es calificación de la rúbrica.
+
+## ROI y mejora
+Hipótesis (no medición): 10 a 2 min activos/caso mediante validación automática, consulta ERP y persistencia; revisión de excepciones permanece humana. 220 casos/mes, CLP 8.000/h, CLP 55.000 operación mensual, CLP 1.050.000 inversión. Ahorro valorizado neto estimado CLP 179.667/mes, recuperación 5,84 meses, ROI anual 105,33%. Equilibrio de operación: 8,125 min/caso; recuperación en 12 meses: 5,14 min/caso. Medir tiempos activos antes/después, separados de espera financiera. Prioridades: ensayo y transferencia, calidad del corpus e identidad personal, medición piloto.
+
+## Histórico técnico (cortes del 15/12; no representa el estado final)
+
 Candidato tÃ©cnico acadÃ©mico: seguimiento de aprobaciones pendientes. Empresa y transacciones sintÃ©ticas.
 ## Alcance y arquitectura
 ```mermaid
