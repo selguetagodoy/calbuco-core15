@@ -1,4 +1,4 @@
-name: Revision tecnica independiente del manual R3
+name: Revision QA correcciones Rodolfo R3
 on:
   push:
     branches: [qa/revision-manual-20261220]
@@ -25,8 +25,8 @@ jobs:
             done
             echo "Archive download or checksum failed"; return 1
           }
-          download 1iuylTvKJ-IukPK80RXpNmIAdVevMp7bO /tmp/calbuco-r3.zip 488ba94ac02dc0fc9436f71e7d58f13fb98ef7480966c9e556a952f8d2ad7cad
-          download 140aL4UMw8X9OZAhsg2dytWklMBg2gcHX /tmp/calbuco-handler.zip 5c472a9d6175fe8a40e95683af639670a7ad7b2360a33133c88697fdd426158e
+          download 1kPP-rqZ5r5oKxzxpFf-ntMW7kLi7EtfH /tmp/calbuco-r3.zip 641c17339ea71a3cb0dee8363a2031f384702b39c7b50ed39142b552169047c8
+          download 1Y5WmrLxXJ8AJV2TIcK50z1Szz7hRQ-Ms /tmp/calbuco-handler.zip 86ae8543a399ae9ace44ba0051675156117163374a04662b4b968f291b6800c8
           unzip -q /tmp/calbuco-r3.zip -d "$ROOT"
           unzip -q /tmp/calbuco-handler.zip -d "$ROOT/04_ERROR_HANDLER_R2"
           python - <<'PY'
@@ -74,7 +74,10 @@ jobs:
           root=pathlib.Path(os.environ['ROOT'])
           run=json.loads(pathlib.Path('/tmp/calbuco-review-newman-raw.json').read_text())['run']
           assert run['stats']['requests']['total']==21 and not run['failures']
-          report={'scope':'Independent ephemeral Linux technical runner, synthetic data, not a human manual review or live defense','run_id':os.environ['GITHUB_RUN_ID'],'commit':os.environ['GITHUB_SHA'],'manifest': '79/79','requests':run['stats']['requests'],'assertions':run['stats']['assertions'],'test_failures':len(run['failures']),'result':'PASS','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          handler=json.loads((root/'01_R2_BASE/tests/resultado_error_trigger_R2.json').read_text())
+          assert handler['verdict']=='PASS' and handler['groqConfigOk'] is True
+          assert len(handler['groqConfiguration'])==3
+          report={'scope':'Independent ephemeral Linux technical runner, synthetic data, not a human manual review or live defense','run_id':os.environ['GITHUB_RUN_ID'],'commit':os.environ['GITHUB_SHA'],'manifest': '79/79','requests':run['stats']['requests'],'assertions':run['stats']['assertions'],'test_failures':len(run['failures']),'groq_configuration':handler['groqConfiguration'],'groq_config_ok':handler['groqConfigOk'],'error_trigger_verdict':handler['verdict'],'result':'PASS','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat()}
           pathlib.Path('/tmp/calbuco-review-evidence/technical-review.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report))
           PY
