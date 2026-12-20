@@ -1,29 +1,30 @@
 flowchart LR
-  A["Adquisiciones / aviso sintético"] --> G["Gateway local: salud y alta"]
+  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: revalidar en defensa"]
+  T --> G["Gateway restringido: salud y alta"]
   G --> W["n8n: alta autenticada"]
-  W --> V{"Entrada válida?"}
-  V -->|Sí| E["ERP laboratorio: proveedor"]
-  E --> P["registrar_aviso(jsonb)"]
-  V -->|No| P
-  P --> D[("PostgreSQL: documentos")]
-  P --> L[("Eventos: correlación y resultado")]
-  P --> H["Respuesta controlada"]
-  F["Finanzas / autorización separada"] --> WD["n8n: decisión autenticada"]
-  WD --> PD["registrar_decision(jsonb)"]
+  W --> V{"Entrada válida"}
+  V -->|Sí| E["ERP sintético: consulta proveedor"]
+  E -->|Disponible| P["registrar_aviso"]
+  V -->|No| C["Contingencia controlada: 422"]
+  E -->|No disponible| C2["Contingencia: 503 sin alta"]
+  P --> D[("PostgreSQL: documentos únicos")]
+  P --> L[("Eventos correlacionados")]
+  P --> H["Alta 201 / duplicado 200"]
+  C --> L
+  C2 --> L
+  F["Finanzas: acceso privado y credencial separada"] --> WD["n8n: decisión humana"]
+  WD --> PD["registrar_decision"]
   PD --> D
   PD --> L
-  Q["Consulta RAG manual QA"] --> R["Lector SQL"]
+  PD --> FD["200 / conflicto 409"]
+  Q["Consulta privada R3"] --> R["Rol SQL de solo lectura"]
   R -->|SELECT| D
-  Q --> EM["Gemini simulado: embedding 3072"]
-  EM --> PV[("pgvector: cuatro políticas")]
-  PV --> AI["Agente y control determinístico"]
-  E -. consulta de solo lectura .-> AI
+  Q --> EM["Gemini real: embeddings"]
+  EM --> PV[("pgvector: políticas sintéticas")]
+  PV --> AI["Gemini / Groq alternativo + control determinista"]
   R --> AI
-  AI --> S["Estado observado / derivación"]
-  X["HTTPS público: temporal validado"] -. túnel temporal .-> G
-
-  QR["Consulta real QA separada"] --> RR["n8n: ERP + registro SELECT"]
-  RR --> ER["Gemini embeddings reales 3072"]
-  ER --> CR["pgvector coseno SELECT"]
-  CR --> GR["Gemini 3.1 Flash Lite"]
-  GR --> CTR["Control determinista sin escritura"]
+  E -. consulta de lectura .-> AI
+  AI --> S["Respuesta fundada o derivación; sin escritura ni pago"]
+  W -. fallos no controlados en rutas vinculadas .-> EH["Error Trigger central R2 / QA"]
+  WD -. fallos no controlados en rutas vinculadas .-> EH
+  EH --> L
