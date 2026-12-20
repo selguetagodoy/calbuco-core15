@@ -1,8 +1,8 @@
 # Diagramas de proceso y arquitectura
 
 - AS-IS: asis.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones y Finanzas) y asis.svg (vista). Basado en el informe de avances: planilla, aviso si supera el umbral, búsqueda de respuesta y actualización del seguimiento.
-- TO-BE: tobe.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones, sistemas y Finanzas) y tobe.svg (vista). El camino nuevo pendiente deriva a decisión humana por webhook separado. Duplicado idéntico devuelve estado; no abre otro pendiente. El camino de ERP no disponible es parte del diseño de contingencia; E02 por webhook aún no acreditado.
-- arquitectura.mmd: tres rutas, límites de exposición y componentes reales QA. HTTPS temporal validado el 15/12/2026; revalidar el día de defensa. RAG manual simulado, solo consulta.
+- TO-BE: tobe.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones, sistemas y Finanzas) y tobe.svg (vista). El camino nuevo pendiente deriva a decisión humana por webhook separado. Duplicado idéntico devuelve estado; no abre otro pendiente. El camino de ERP no disponible fue acreditado por webhook en QA aislado: 503 sin alta y recuperación 201 (E02).
+- arquitectura.mmd: arquitectura vigente R3 y complemento R2, límites de exposición, ERP, persistencia, RAG real y Error Trigger. HTTPS acreditado el 16/12/2026; revalidar el día de defensa. Consulta privada, sin escritura ni decisión financiera.
 - modelo_relacional.mmd: entidades, claves y relaciones lógicas (no FK inexistentes).
 - ../diccionario_datos.md: detalle de campos y restricciones.
 
@@ -14,31 +14,41 @@ Las vistas SVG son diagramas de diseño, no capturas de ejecuciones. Los BPMN in
 
 ![BPMN TO-BE](tobe.svg)
 
-## Arquitectura
+## Arquitectura vigente (QA 20/12/2026)
+
+El diagrama no acredita disponibilidad pública actual. El Error Trigger central está comprobado en R2/QA; vincular y validar los tres flujos libres R3 queda pendiente. Gemini real cuenta con evidencia histórica 13/13; Groq se corrigió y fue reportado por el revisor, y la configuración se validó en CI sin claves reales.
+
 ```mermaid
 flowchart LR
-  A["Adquisiciones / aviso sintético"] --> G["Gateway local: salud y alta"]
+  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: revalidar en defensa"]
+  T --> G["Gateway restringido: salud y alta"]
   G --> W["n8n: alta autenticada"]
-  W --> V{"Entrada válida?"}
-  V -->|Sí| E["ERP laboratorio: proveedor"]
-  E --> P["registrar_aviso(jsonb)"]
-  V -->|No| P
-  P --> D[("PostgreSQL: documentos")]
-  P --> L[("Eventos: correlación y resultado")]
-  P --> H["Respuesta controlada"]
-  F["Finanzas / autorización separada"] --> WD["n8n: decisión autenticada"]
-  WD --> PD["registrar_decision(jsonb)"]
+  W --> V{"Entrada válida"}
+  V -->|Sí| E["ERP sintético: consulta proveedor"]
+  E -->|Disponible| P["registrar_aviso"]
+  V -->|No| C["Contingencia controlada: 422"]
+  E -->|No disponible| C2["Contingencia: 503 sin alta"]
+  P --> D[("PostgreSQL: documentos únicos")]
+  P --> L[("Eventos correlacionados")]
+  P --> H["Alta 201 / duplicado 200"]
+  C --> L
+  C2 --> L
+  F["Finanzas: acceso privado y credencial separada"] --> WD["n8n: decisión humana"]
+  WD --> PD["registrar_decision"]
   PD --> D
   PD --> L
-  Q["Consulta RAG manual QA"] --> R["Lector SQL"]
+  PD --> FD["200 / conflicto 409"]
+  Q["Consulta privada R3"] --> R["Rol SQL de solo lectura"]
   R -->|SELECT| D
-  Q --> EM["Gemini simulado: embedding 3072"]
-  EM --> PV[("pgvector: cuatro políticas")]
-  PV --> AI["Agente y control determinístico"]
-  E -. consulta de solo lectura .-> AI
+  Q --> EM["Gemini real: embeddings"]
+  EM --> PV[("pgvector: políticas sintéticas")]
+  PV --> AI["Gemini / Groq alternativo + control determinista"]
   R --> AI
-  AI --> S["Estado observado / derivación"]
-  X["HTTPS público: temporal validado"] -. túnel temporal .-> G
+  E -. consulta de lectura .-> AI
+  AI --> S["Respuesta fundada o derivación; sin escritura ni pago"]
+  W -. fallos no controlados en rutas vinculadas .-> EH["Error Trigger central R2 / QA"]
+  WD -. fallos no controlados en rutas vinculadas .-> EH
+  EH --> L
 ```
 
 ## Modelo relacional
