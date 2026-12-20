@@ -26,7 +26,7 @@ jobs:
             echo "Archive download or checksum failed"; return 1
           }
           download 1kPP-rqZ5r5oKxzxpFf-ntMW7kLi7EtfH /tmp/calbuco-r3.zip 641c17339ea71a3cb0dee8363a2031f384702b39c7b50ed39142b552169047c8
-          download 1EktyTKcnQad3CHhg5P544Bq52dll_ozd /tmp/calbuco-handler.zip a3dd5763233a408b7bc98f59cf3edb907a57ca249ba4fbc176af431e67cf9b33
+          download 1nqRP4FqWv_1AkoQv_JvsDMAR6KRGltUQ /tmp/calbuco-handler.zip 4018a6a2d9896193e21c898149e60734b96570792b8eb80f1b6f1d380d72239e
           unzip -q /tmp/calbuco-r3.zip -d "$ROOT"
           unzip -q /tmp/calbuco-handler.zip -d "$ROOT/04_ERROR_HANDLER_R2"
           python - <<'PY'
