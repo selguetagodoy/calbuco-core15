@@ -29,9 +29,48 @@ El docente aclaró que la URL pública solo debe estar activa durante la present
 ## ROI y mejora
 Hipótesis (no medición): 10 a 2 min activos/caso mediante validación automática, consulta ERP y persistencia; revisión de excepciones permanece humana. 220 casos/mes, CLP 8.000/h, CLP 55.000 operación mensual, CLP 1.050.000 inversión. Ahorro valorizado neto estimado CLP 179.667/mes, recuperación 5,84 meses, ROI anual 105,33%. Equilibrio de operación: 8,125 min/caso; recuperación en 12 meses: 5,14 min/caso. Medir tiempos activos antes/después, separados de espera financiera. Prioridades: ensayo y transferencia, calidad del corpus e identidad personal, medición piloto.
 
+## Arquitectura vigente — corte QA 20/12/2026
+
+El diagrama muestra las rutas implementadas y verificadas en laboratorio. HTTPS se acreditó el 16/12 y debe revalidarse durante la defensa; **no representa una URL activa hoy**. El RAG real Gemini fue probado históricamente (13/13); Groq fue corregido y reportado por el revisor con claves propias. Los accesos de Finanzas, agente y editor se mantienen privados. El Error Trigger central está vinculado a los ocho workflows R2 y al QA de error; la asociación de tres workflows libres R3 sigue pendiente de validación.
+
+```mermaid
+flowchart LR
+  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: revalidar en defensa"]
+  T --> G["Gateway restringido: salud y alta"]
+  G --> W["n8n: alta autenticada"]
+  W --> V{"Entrada válida"}
+  V -->|Sí| E["ERP sintético: consulta proveedor"]
+  E -->|Disponible| P["registrar_aviso"]
+  V -->|No| C["Contingencia controlada: 422"]
+  E -->|No disponible| C2["Contingencia: 503 sin alta"]
+  P --> D[("PostgreSQL: documentos únicos")]
+  P --> L[("Eventos correlacionados")]
+  P --> H["Alta 201 / duplicado 200"]
+  C --> L
+  C2 --> L
+  F["Finanzas: acceso privado y credencial separada"] --> WD["n8n: decisión humana"]
+  WD --> PD["registrar_decision"]
+  PD --> D
+  PD --> L
+  PD --> FD["200 / conflicto 409"]
+  Q["Consulta privada R3"] --> R["Rol SQL de solo lectura"]
+  R -->|SELECT| D
+  Q --> EM["Gemini real: embeddings"]
+  EM --> PV[("pgvector: políticas sintéticas")]
+  PV --> AI["Gemini / Groq alternativo + control determinista"]
+  R --> AI
+  E -. consulta de lectura .-> AI
+  AI --> S["Respuesta fundada o derivación; sin escritura ni pago"]
+  W -. fallos no controlados en rutas vinculadas .-> EH["Error Trigger central R2 / QA"]
+  WD -. fallos no controlados en rutas vinculadas .-> EH
+  EH --> L
+```
+
+Fuente y modelo editable: [arquitectura vigente](docs/diagramas/arquitectura.mmd) y [diagramas de proceso y modelo relacional](docs/diagramas/README.md). [Diseño oficial](https://docs.google.com/document/d/1U91Zozf3riy5dV-r4oIzHdqoN9kebVlxreyWWRHikgw/edit).
+
 ## Histórico técnico (cortes del 15/12; no representa el estado final)
 
-Candidato tÃ©cnico acadÃ©mico: seguimiento de aprobaciones pendientes. Empresa y transacciones sintÃ©ticas.
+Candidato técnico académico: seguimiento de aprobaciones pendientes. Empresa y transacciones sintéticas.
 ## Alcance y arquitectura
 ```mermaid
 flowchart TD
@@ -40,27 +79,27 @@ flowchart TD
   E --> P[(PostgreSQL: documentos y eventos)]
   V --> C[Contingencia]
   E --> C
-  F[DecisiÃ³n humana autenticada] --> P
-  Q[Consulta del agente R1] --> R[Recuperar polÃ­tica RAG]
+  F[Decisión humana autenticada] --> P
+  Q[Consulta del agente R1] --> R[Recuperar política RAG]
   R --> P
-  R --> H[RevisiÃ³n humana]
+  R --> H[Revisión humana]
 ```
-El agente histÃ³rico es de lectura: no aprueba ni paga. El alta registra la solicitud; montos mayores a CLP 500.000 requieren decisiÃ³n humana. Folio + proveedor es Ãºnico. La ruta de Finanzas tiene una credencial separada.
+El agente histórico es de lectura: no aprueba ni paga. El alta registra la solicitud; montos mayores a CLP 500.000 requieren decisión humana. Folio + proveedor es único. La ruta de Finanzas tiene una credencial separada.
 ## Archivos
 - workflows/alta.json y decision.json: candidatos transaccionales probados en n8n 2.44.6.
 - workflows/agente_R1_historico.json: referencia congelada del Avance 2; usa servicios de laboratorio, requiere adaptar las credenciales y el registro.
-- workflows/agente_RAG_QA.json: candidato R1 integrado de solo lectura, validado en ejecuciÃ³n manual con Gemini simulado; requiere configuraciÃ³n de credenciales y servicios QA.
+- workflows/agente_RAG_QA.json: candidato R1 integrado de solo lectura, validado en ejecución manual con Gemini simulado; requiere configuración de credenciales y servicios QA.
 - sql/: esquema transaccional y esquema pgvector.
 - tests/qa_sql.sql: pruebas SQL con rollback.
-- knowledge/: cuatro polÃ­ticas sintÃ©ticas y generador de embeddings.
-## InstalaciÃ³n
+- knowledge/: cuatro políticas sintéticas y generador de embeddings.
+## Instalación
 Requiere Docker Compose, n8n 2.44.6 y PostgreSQL/pgvector. El simulador sintetico ERP/Gemini se construye desde lab/Dockerfile; no requiere imagen privada ni archivo externo. Copiar .env.example a .env y generar secretos propios. Para una instalacion de QA reproducible en Windows, ejecutar tests/bootstrap_clean_qa.ps1 con nombre de proyecto y puerto libres. No ejecutar sobre una base real.
-Prueba SQL, desde el directorio raÃ­z, contra base desechable:
+Prueba SQL, desde el directorio raíz, contra base desechable:
 ```sh
 psql -v ON_ERROR_STOP=1 -f sql/schema.sql
 psql -v ON_ERROR_STOP=1 -f tests/qa_sql.sql
 ```
-## Evidencia y lÃ­mites
+## Evidencia y límites
 Corte 15/12/2026: 9 pruebas HTTP internas (3 de autenticación), 10 SQL y 9 unitarias JavaScript. Los siete casos mínimos de la pauta tienen evidencia interna: F01–F05, E01 (422) y E03 (409). F04 utiliza Gemini simulado en QA. HTTPS temporal validado posteriormente; E02 fallo ERP por webhook estaba pendiente en este corte; fue acreditado posteriormente (503 sin alta y 201 tras recuperación). No se afirma despliegue productivo.
 ## Pasarela de demostración HTTPS (15/12/2026)
 - demo/gateway.cjs: proxy restringido al alta sintética; limita los campos, los folios, los proveedores, el tamaño y la frecuencia de solicitudes. La autenticación del webhook se mantiene. El editor y Finanzas no se publican.
