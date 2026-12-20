@@ -1,0 +1,93 @@
+name: Revision tecnica independiente del manual R3
+on:
+  push:
+    branches: [qa/revision-manual-20261220]
+    paths: ['.github/workflows/revision-manual-r3.yml']
+permissions:
+  contents: read
+jobs:
+  clean-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      QA_PROJECT: calbuco-core15-fullqa-review-20261220
+      ROOT: /tmp/calbuco-manual-review
+    steps:
+      - name: Download exact final archives and check SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$ROOT" /tmp/calbuco-review-evidence
+          download() {
+            local id="$1" out="$2" sha="$3"
+            for url in "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" "https://drive.google.com/uc?export=download&id=$id"; do
+              if curl -fsSL --retry 1 --max-time 60 "$url" -o "$out" && echo "$sha  $out" | sha256sum -c -; then return 0; fi
+            done
+            echo "Archive download or checksum failed"; return 1
+          }
+          download 1iuylTvKJ-IukPK80RXpNmIAdVevMp7bO /tmp/calbuco-r3.zip 488ba94ac02dc0fc9436f71e7d58f13fb98ef7480966c9e556a952f8d2ad7cad
+          download 140aL4UMw8X9OZAhsg2dytWklMBg2gcHX /tmp/calbuco-handler.zip 5c472a9d6175fe8a40e95683af639670a7ad7b2360a33133c88697fdd426158e
+          unzip -q /tmp/calbuco-r3.zip -d "$ROOT"
+          unzip -q /tmp/calbuco-handler.zip -d "$ROOT/04_ERROR_HANDLER_R2"
+          python - <<'PY'
+          import json, hashlib, pathlib, os
+          root=pathlib.Path(os.environ['ROOT'])
+          m=json.loads((root/'manifest.sha256.json').read_text())
+          assert len(m)==79
+          for entry in m:
+              assert hashlib.sha256((root/entry['path']).read_bytes()).hexdigest()==entry['sha256'],entry['path']
+          print('Manifest: 79/79 verified')
+          PY
+      - name: Install base using PowerShell (Linux QA equivalent)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & "$env:ROOT/01_R2_BASE/Instalar-Calbuco.ps1" -Project $env:QA_PROJECT -Port 5703 -EditorPort 5704
+          if ($LASTEXITCODE -ne 0) { throw "Base install failed" }
+      - name: Install Postman R2 then R3 then Error Trigger
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$ROOT/02_POSTMAN_R2/Instalar-Consultas-Postman.cjs" "$ROOT/01_R2_BASE" "$QA_PROJECT"
+          node "$ROOT/03_R3/Instalar-R3.cjs" "$ROOT/01_R2_BASE" "$QA_PROJECT"
+          node "$ROOT/04_ERROR_HANDLER_R2/Instalar-Error-Trigger.cjs" "$QA_PROJECT" "$ROOT/01_R2_BASE"
+      - name: Import R3 environment with local keys and test 21 local requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,json,pathlib
+          root=pathlib.Path(os.environ['ROOT'])
+          r2=json.loads((root/'01_R2_BASE/Calbuco_R2_Postman.LOCAL.environment.json').read_text())
+          r3=json.loads((root/'03_R3/Calbuco_R3_Postman.environment.example.json').read_text())
+          vals={v['key']:v['value'] for v in r2['values']}
+          for v in r3['values']:
+              if v['key'] in vals and v['key'] not in ('folio_demo','folio_umbral'): v['value']=vals[v['key']]
+          for v in r3['values']:
+              if v['key']=='folio_demo':v['value']='F-874'
+              if v['key']=='folio_umbral':v['value']='F-875'
+          p=pathlib.Path('/tmp/calbuco-review.LOCAL.json');p.write_text(json.dumps(r3));p.chmod(0o600)
+          PY
+          npx --yes newman@6.2.1 run "$ROOT/03_R3/Calbuco_R3_Postman.collection.json" -e /tmp/calbuco-review.LOCAL.json --folder '01 Transacciones' --folder 'Simulacion local' --folder 'Consulta libre local' --reporters json --reporter-json-export /tmp/calbuco-review-newman-raw.json --silent
+          python - <<'PY'
+          import os,json,pathlib,datetime
+          root=pathlib.Path(os.environ['ROOT'])
+          run=json.loads(pathlib.Path('/tmp/calbuco-review-newman-raw.json').read_text())['run']
+          assert run['stats']['requests']['total']==21 and not run['failures']
+          report={'scope':'Independent ephemeral Linux technical runner, synthetic data, not a human manual review or live defense','run_id':os.environ['GITHUB_RUN_ID'],'commit':os.environ['GITHUB_SHA'],'manifest': '79/79','requests':run['stats']['requests'],'assertions':run['stats']['assertions'],'test_failures':len(run['failures']),'result':'PASS','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          pathlib.Path('/tmp/calbuco-review-evidence/technical-review.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          PY
+      - name: Retain only sanitized summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calbuco-independent-technical-review
+          path: /tmp/calbuco-review-evidence/technical-review.json
+          if-no-files-found: warn
+      - name: Dispose only this temporary runner's QA project
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$ROOT/01_R2_BASE/.env" ]; then docker compose --env-file "$ROOT/01_R2_BASE/.env" -f "$ROOT/01_R2_BASE/docker-compose.yml" -p "$QA_PROJECT" down -v --remove-orphans || true; fi
+          rm -f /tmp/calbuco-review.LOCAL.json /tmp/calbuco-review-newman-raw.json
