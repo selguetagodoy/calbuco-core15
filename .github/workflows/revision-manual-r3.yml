@@ -25,8 +25,8 @@ jobs:
             done
             echo "Archive download or checksum failed"; return 1
           }
-          download 1kPP-rqZ5r5oKxzxpFf-ntMW7kLi7EtfH /tmp/calbuco-r3.zip 641c17339ea71a3cb0dee8363a2031f384702b39c7b50ed39142b552169047c8
-          download 1nqRP4FqWv_1AkoQv_JvsDMAR6KRGltUQ /tmp/calbuco-handler.zip 4018a6a2d9896193e21c898149e60734b96570792b8eb80f1b6f1d380d72239e
+          download 1kPP-rqZ5r5oKxzxpFf-ntMW7kLi7EtfH /tmp/calbuco-r3.zip 601c1f908748f9decea9b4bf51b2b924c2853acfba1332df744d916c0f5ba916
+          download 1q9Ym9llb4kJoaeYKMo_pnH-k0SCOc0pH /tmp/calbuco-handler.zip 4417741f5beae3175d73b7ce967f950dde05ac638948688893544594caf92ec3
           unzip -q /tmp/calbuco-r3.zip -d "$ROOT"
           unzip -q /tmp/calbuco-handler.zip -d "$ROOT/04_ERROR_HANDLER_R2"
           python - <<'PY'
@@ -42,7 +42,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          & "$env:ROOT/01_R2_BASE/Instalar-Calbuco.ps1" -Project $env:QA_PROJECT -Port 5703 -EditorPort 5704
+          & "$env:ROOT/01_R2_BASE/Instalar-Calbuco.ps1" -Project $env:QA_PROJECT
           if ($LASTEXITCODE -ne 0) { throw "Base install failed" }
       - name: Install Postman R2 then R3 then Error Trigger
         shell: bash
@@ -61,6 +61,11 @@ jobs:
           r2=json.loads((root/'01_R2_BASE/Calbuco_R2_Postman.LOCAL.environment.json').read_text())
           r3=json.loads((root/'03_R3/Calbuco_R3_Postman.environment.example.json').read_text())
           vals={v['key']:v['value'] for v in r2['values']}
+          assert vals['gateway']=='http://127.0.0.1:5703' and vals['editor']=='http://127.0.0.1:5704', 'Default ports do not match'
+          for p in [*root.joinpath('02_POSTMAN_R2').glob('*Postman*.json'), *root.joinpath('03_R3').glob('Calbuco_R3_Postman*.json'), *root.joinpath('04_ERROR_HANDLER_R2').glob('*Postman*.json')]:
+              j=json.loads(p.read_text()); v={x['key']:x['value'] for x in j.get('values',j.get('variable',[]))}
+              assert v['gateway']==vals['gateway'] and v['editor']==vals['editor'],p
+              assert all(v[k]=='' for k in ['ingreso_key','finanzas_key','consulta_key']),p
           for v in r3['values']:
               if v['key'] in vals and v['key'] not in ('folio_demo','folio_umbral'): v['value']=vals[v['key']]
           for v in r3['values']:
