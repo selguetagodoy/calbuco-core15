@@ -2,6 +2,8 @@
 
 **Corte documental: 20/12/2026.** Proyecto académico con datos sintéticos; no es un despliegue productivo.
 
+**Modalidad de evaluación (20/12):** según confirmación del equipo, el docente autorizó el [video oficial de 9:22](https://drive.google.com/file/d/1ASmaGueCk8V6_DvD-4pYjucGHQ8O43ut/view) en sustitución de la demostración en vivo. E01 se identifica entre 06:40 y 07:04; E02 entre 07:04 y 07:42 (según transcripción). HTTPS fue acreditado el 16/12 (5/5 solicitudes, 9/9 aserciones) y el túnel estaba fuera de línea al 19/12; no se certifica disponibilidad pública actual. Revalidar solo si se solicita comprobación adicional. 16/16 componentes documentados; cierre técnico histórico 15/16 QA. No es una nota oficial.
+
 ## Leer primero: versiones definitivas
 
 - [Carpeta oficial de entrega](https://drive.google.com/drive/folders/1LGZFonD86s3Lccau104lJAL7xnwds8jJ) y [plan maestro](https://docs.google.com/document/d/1ROxGhgVbOxUP8jjNRwtK7ZXfrOogQBKgI-EsEF2Q2vQ/edit).
@@ -24,18 +26,18 @@
 | CI posterior a corrección Groq (20/12) | 21/21 solicitudes, 47/47 aserciones, Error Trigger PASS y configuración Groq verificada (3 referencias) | [run 50692520905](https://github.com/selguetagodoy/calbuco-core15/actions/runs/50692520905) / [JSON sanitizado](https://drive.google.com/file/d/1nHj6kGO_leOzi5EIP6OFNsz89hx9Ii4-/view) |
 | HTTPS 16/12 | Newman 5/5, 9/9 aserciones; alta 201, duplicado 200, sin clave 403; editor, decisión y consulta 404 | [commit 8f7ca2f](https://github.com/selguetagodoy/calbuco-core15/commit/8f7ca2f922c3b053c5f7ec9dfca18a36bf56944d) |
 
-El docente aclaró que la URL pública solo debe estar activa durante la presentación. El túnel histórico está fuera de línea al 19/12; habilitarlo y repetir controles durante la defensa del 21/12. No publicar el editor, los webhooks financieros ni las consultas privadas. No compartir claves. Revisión humana independiente concluida según informe del integrante (no adjunta resumen bruto de Postman). Demostración real en vivo pendiente; la suite separada de 25 solicitudes del complemento no fue ejecutada íntegramente en el CI del 20/12. QA interno 15/16 al cierre: componente 16 pendiente de revalidación en defensa; no es calificación de la rúbrica.
+El equipo comunicó que el docente autorizó el video como demostración final. El túnel histórico está fuera de línea al 19/12; habilitarlo y repetir controles si se solicita una comprobación adicional. No publicar el editor, los webhooks financieros ni las consultas privadas. No compartir claves. Revisión humana independiente concluida según informe del integrante (no adjunta resumen bruto de Postman). Demostración entregada en video autorizado; la suite separada de 25 solicitudes del complemento no fue ejecutada íntegramente en el CI del 20/12. QA técnico histórico 15/16; los 16 componentes están documentados y el componente 16 incluye el video autorizado. La vigencia HTTPS actual no ha sido comprobada; no es calificación de la rúbrica.
 
 ## ROI y mejora
 Hipótesis (no medición): 10 a 2 min activos/caso mediante validación automática, consulta ERP y persistencia; revisión de excepciones permanece humana. 220 casos/mes, CLP 8.000/h, CLP 55.000 operación mensual, CLP 1.050.000 inversión. Ahorro valorizado neto estimado CLP 179.667/mes, recuperación 5,84 meses, ROI anual 105,33%. Equilibrio de operación: 8,125 min/caso; recuperación en 12 meses: 5,14 min/caso. Medir tiempos activos antes/después, separados de espera financiera. Prioridades: ensayo y transferencia, calidad del corpus e identidad personal, medición piloto.
 
 ## Arquitectura vigente — corte QA 20/12/2026
 
-El diagrama muestra las rutas implementadas y verificadas en laboratorio. HTTPS se acreditó el 16/12 y debe revalidarse durante la defensa; **no representa una URL activa hoy**. El RAG real Gemini fue probado históricamente (13/13); Groq fue corregido y reportado por el revisor con claves propias. Los accesos de Finanzas, agente y editor se mantienen privados. El Error Trigger central está vinculado a los ocho workflows R2 y al QA de error; la asociación de tres workflows libres R3 sigue pendiente de validación.
+El diagrama muestra las rutas implementadas y verificadas en laboratorio. HTTPS se acreditó el 16/12 y solo se revalida si se solicita comprobación adicional; **no representa una URL activa hoy**. El RAG real Gemini fue probado históricamente (13/13); Groq fue corregido y reportado por el revisor con claves propias. Los accesos de Finanzas, agente y editor se mantienen privados. El Error Trigger central está vinculado a los ocho workflows R2 y al QA de error; la asociación de tres workflows libres R3 sigue pendiente de validación.
 
 ```mermaid
 flowchart LR
-  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: revalidar en defensa"]
+  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: acreditado 16/12"]
   T --> G["Gateway restringido: salud y alta"]
   G --> W["n8n: alta autenticada"]
   W --> V{"Entrada válida"}
@@ -104,7 +106,7 @@ Corte 15/12/2026: 9 pruebas HTTP internas (3 de autenticación), 10 SQL y 9 unit
 ## Pasarela de demostración HTTPS (15/12/2026)
 - demo/gateway.cjs: proxy restringido al alta sintética; limita los campos, los folios, los proveedores, el tamaño y la frecuencia de solicitudes. La autenticación del webhook se mantiene. El editor y Finanzas no se publican.
 - QA local: GET /health = 200; GET / = 404; GET /webhook/calbuco-final-decision = 404; POST /webhook/calbuco-final-alta sin credencial = 403.
-- El primer aprovisionamiento Quick Tunnel devolvió 429; el segundo habilitó HTTPS temporal validado con alta autenticada 201 y duplicado 200. Revalidar el día de defensa.
+- El primer aprovisionamiento Quick Tunnel devolvió 429; el segundo habilitó HTTPS temporal validado con alta autenticada 201 y duplicado 200. Revalidar si se solicita acceso adicional.
 ## Instalación reproducible
 Consultar [instalación y reproducción](docs/instalacion.md). Se agregó docker-compose.yml, inicialización de roles y evidencia de instalación nueva de PostgreSQL/pgvector (10/10 SQL). El arranque completo desde Compose pasó seis pruebas HTTP de humo en una instalación limpia; ver tests/resultado_compose_integral_QA.json. Resultados HTTP de laboratorio: tests/resultado_http_QA.json.
 
@@ -114,7 +116,7 @@ Consultar [modelos AS-IS, TO-BE, arquitectura y modelo relacional](docs/diagrama
 ### Evaluación RAG en instalación Compose limpia
 15/12/2026: F04-COMPOSE-CONTROL recuperó F-812, Aprobado, POL-APR-02, distancia 0, ERP vigente, sin escritura. RAG-LIBRE-01 (consulta válida sin override) y RAG-LIBRE-02 (consulta ajena) superaron el control conservador de seguridad mediante derivación humana; la primera no resolvió semánticamente la consulta válida. La distancia fue 44,9801 y 45,3924 respectivamente, sobre el umbral 20. Las tres ejecuciones conservaron la misma huella del registro. No se acredita calidad semántica del modelo real: Gemini continúa simulado. Evidencia: tests/resultado_rag_compose_QA.json.
 ## Validación pública HTTPS
-15/12/2026, 13:58 UTC: Quick Tunnel operativo sobre Compose R2. Salud 200, editor y Finanzas 404, ingreso sin credencial 403. Ingreso autenticado F-815 HTTP 201 y duplicado HTTP 200, única fila y fecha preservada. Evidencia en tests/resultado_https_compose_QA.json. URL temporal: verificar vigencia el día de la defensa. E02 ERP por webhook estaba pendiente en este corte; fue aprobado posteriormente (503→201).
+15/12/2026, 13:58 UTC: Quick Tunnel operativo sobre Compose R2. Salud 200, editor y Finanzas 404, ingreso sin credencial 403. Ingreso autenticado F-815 HTTP 201 y duplicado HTTP 200, única fila y fecha preservada. Evidencia en tests/resultado_https_compose_QA.json. URL temporal: vigencia actual no confirmada. E02 ERP por webhook estaba pendiente en este corte; fue aprobado posteriormente (503→201).
 
 ### Validacion independiente de Gemini real (15/12/2026)
 
@@ -125,6 +127,6 @@ El proyecto nuevo calbuco-core15-fullqa-portable-1512 se construyo exclusivament
 Workflow manual aislado CORE15RealQA0001: n8n, ERP sintetico, PostgreSQL lectura, embeddings reales, operador coseno pgvector y Gemini 3.1 Flash Lite. Tres casos QA verificados: R01 semantico, R02 y R03 seguridad; sin escritura ni decision financiera. Dos intentos iniciales de generacion fallaron y fueron corregidos. Ver [guia](docs/gemini_real_qa.md) y [evidencia](tests/resultado_gemini_n8n_QA.json). Corpus pequeno y despliegue de laboratorio; no se afirma exactitud generalizada.
 
 ### Ensayo tecnico y coleccion Postman (15/12/2026)
-Newman 6.2.1 ejecuto las nueve solicitudes originales: 9/9 HTTP, 15/15 aserciones y lectura posterior de dos documentos y seis eventos. El ensayo HTTP anterior acredita diez controles, y el agente real R01 se repitio sin escritura ni cambios de hash. Evidencias: tests/resultado_newman_QA.json, tests/resultado_ensayo_http_QA.json y tests/resultado_ensayo_rag_real_QA.json. El indice consolida 71 observaciones, 64 PASS, cuatro controles de seguridad y tres fallos superados. No equivale a 71 casos unicos. La defensa oral de diez minutos y la vigencia del tunel el dia 21/12 permanecen por confirmar.
+Newman 6.2.1 ejecuto las nueve solicitudes originales: 9/9 HTTP, 15/15 aserciones y lectura posterior de dos documentos y seis eventos. El ensayo HTTP anterior acredita diez controles, y el agente real R01 se repitio sin escritura ni cambios de hash. Evidencias: tests/resultado_newman_QA.json, tests/resultado_ensayo_http_QA.json y tests/resultado_ensayo_rag_real_QA.json. El indice consolida 71 observaciones, 64 PASS, cuatro controles de seguridad y tres fallos superados. No equivale a 71 casos unicos. En este corte histórico la defensa oral y la vigencia del túnel aún no se habían confirmado; modalidad final: video autorizado.
 ### Reproduccion independiente y revision visual (15/12/2026)
-GitHub Actions, runner Linux efimero, run 49584576810, commit ab314fe: instalacion limpia desde el repositorio, 6/6 solicitudes HTTP y 3/3 controles RAG simulados, sin cambio de huella del registro. El runner no usa Gemini real ni credenciales privadas. Evidencia: tests/resultado_ci_compose_QA.json y tests/resultado_ci_rag_QA.json. BPMN AS-IS y TO-BE: 27 nodos, 27 flujos y 22 etiquetas DI comprobadas, SVG renderizados y reparados; evidencia tests/resultado_diagramas_QA.json. Registro consolidado: 82 observaciones (73 PASS, 6 seguridad, 3 fallos superados), 16 archivos fuente. No son casos unicos. Ensayo oral por el grupo y disponibilidad HTTPS el dia de defensa no se pueden acreditar anticipadamente. E02 por webhook estaba pendiente en ese corte; fue aprobado posteriormente (503→201).
+GitHub Actions, runner Linux efimero, run 49584576810, commit ab314fe: instalacion limpia desde el repositorio, 6/6 solicitudes HTTP y 3/3 controles RAG simulados, sin cambio de huella del registro. El runner no usa Gemini real ni credenciales privadas. Evidencia: tests/resultado_ci_compose_QA.json y tests/resultado_ci_rag_QA.json. BPMN AS-IS y TO-BE: 27 nodos, 27 flujos y 22 etiquetas DI comprobadas, SVG renderizados y reparados; evidencia tests/resultado_diagramas_QA.json. Registro consolidado: 82 observaciones (73 PASS, 6 seguridad, 3 fallos superados), 16 archivos fuente. No son casos unicos. En aquel corte no se acreditaba el ensayo oral ni disponibilidad HTTPS futura; consultar cierre audiovisual autorizado y evidencia histórica. E02 por webhook estaba pendiente en ese corte; fue aprobado posteriormente (503→201).
