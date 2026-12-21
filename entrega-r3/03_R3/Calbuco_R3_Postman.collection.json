@@ -7,12 +7,12 @@
   "variable": [
     {
       "key": "gateway",
-      "value": "http://127.0.0.1:5701",
+      "value": "http://127.0.0.1:5703",
       "type": "string"
     },
     {
       "key": "editor",
-      "value": "http://127.0.0.1:5702",
+      "value": "http://127.0.0.1:5704",
       "type": "string"
     },
     {

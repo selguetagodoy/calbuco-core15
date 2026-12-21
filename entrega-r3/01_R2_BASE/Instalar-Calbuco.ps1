@@ -1,7 +1,7 @@
 param(
  [string]$Project='calbuco-core15-fullqa-1512',
- [int]$Port=5696,
- [int]$EditorPort=5700
+ [int]$Port=5703,
+ [int]$EditorPort=5704
 )
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
