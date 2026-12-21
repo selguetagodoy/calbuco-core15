@@ -2,7 +2,7 @@
 
 - AS-IS: asis.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones y Finanzas) y asis.svg (vista). Basado en el informe de avances: planilla, aviso si supera el umbral, búsqueda de respuesta y actualización del seguimiento.
 - TO-BE: tobe.bpmn (BPMN 2.0, no ejecutable, carriles Adquisiciones, sistemas y Finanzas) y tobe.svg (vista). El camino nuevo pendiente deriva a decisión humana por webhook separado. Duplicado idéntico devuelve estado; no abre otro pendiente. El camino de ERP no disponible fue acreditado por webhook en QA aislado: 503 sin alta y recuperación 201 (E02).
-- arquitectura.mmd: arquitectura vigente R3 y complemento R2, límites de exposición, ERP, persistencia, RAG real y Error Trigger. HTTPS acreditado el 16/12/2026; revalidar el día de defensa. Consulta privada, sin escritura ni decisión financiera.
+- arquitectura.mmd: arquitectura vigente R3 y complemento R2, límites de exposición, ERP, persistencia, RAG real y Error Trigger. HTTPS acreditado el 16/12/2026; revalidar si se solicita acceso adicional. Consulta privada, sin escritura ni decisión financiera.
 - modelo_relacional.mmd: entidades, claves y relaciones lógicas (no FK inexistentes).
 - ../diccionario_datos.md: detalle de campos y restricciones.
 
@@ -20,7 +20,7 @@ El diagrama no acredita disponibilidad pública actual. El Error Trigger central
 
 ```mermaid
 flowchart LR
-  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: revalidar en defensa"]
+  U["Adquisiciones: aviso sintético"] --> T["HTTPS temporal: acreditado 16/12"]
   T --> G["Gateway restringido: salud y alta"]
   G --> W["n8n: alta autenticada"]
   W --> V{"Entrada válida"}
